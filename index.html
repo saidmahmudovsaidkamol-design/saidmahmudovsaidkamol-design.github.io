@@ -1,0 +1,6533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC-COMPARE // Futuristic Hardware Telemetry & Comparison</title>
+  <meta name="description" content="Compare GPUs, CPUs, RAM, NVMe SSDs, Motherboards, and PSUs side-by-side with futuristic neon telemetry, radar charts, and real-time benchmark deltas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/* ==========================================================================
+   PC-COMPARE // Blue Futuristic Neon Design System
+   ========================================================================== */
+
+:root {
+  --bg-void: #020611;
+  --bg-deep: #050d1e;
+  --bg-surface: rgba(8, 20, 44, 0.72);
+  --bg-surface-strong: rgba(7, 18, 40, 0.92);
+  --bg-card: rgba(10, 24, 54, 0.62);
+  --bg-card-hover: rgba(14, 34, 74, 0.78);
+
+  --neon-cyan: #00f0ff;
+  --neon-blue: #0088ff;
+  --neon-cobalt: #2563eb;
+  --neon-ice: #7dd3fc;
+  --neon-indigo: #818cf8;
+  --neon-sky: #38bdf8;
+  --neon-danger: #ff4d6d;
+  --neon-emerald: #22d3ee;
+
+  --text-primary: #eaf6ff;
+  --text-secondary: #92b8dd;
+  --text-muted: #587aa0;
+
+  --border-subtle: rgba(0, 175, 255, 0.18);
+  --border-glow: rgba(0, 240, 255, 0.45);
+  --border-bright: rgba(0, 240, 255, 0.85);
+
+  --glow-sm: 0 0 12px rgba(0, 240, 255, 0.25);
+  --glow-md: 0 0 24px rgba(0, 200, 255, 0.32), 0 0 48px rgba(0, 110, 255, 0.16);
+  --glow-lg: 0 0 32px rgba(0, 240, 255, 0.45), 0 0 70px rgba(0, 110, 255, 0.25);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  --font-display: 'Orbitron', system-ui, sans-serif;
+  --font-ui: 'Rajdhani', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-med: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.container {
+  width: min(1280px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 150, 255, 0.35);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.65);
+}
+
+/* ==========================================================================
+   Futuristic Background Layers
+   ========================================================================== */
+.bg-layers {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 136, 255, 0.22), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 85% 30%, rgba(0, 240, 255, 0.11), transparent 65%),
+    linear-gradient(180deg, #020611 0%, #040b1a 48%, #020611 100%);
+}
+
+#bg-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.65;
+}
+
+.cyber-grid {
+  position: absolute;
+  inset: -40px;
+  background-image:
+    linear-gradient(rgba(0, 195, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 195, 255, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
+  animation: gridDrift 28s linear infinite;
+}
+
+@keyframes gridDrift {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(56px); }
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.32;
+}
+
+.orb-1 {
+  width: 520px;
+  height: 520px;
+  background: #0066ff;
+  top: -160px;
+  left: -120px;
+  animation: orbFloat 16s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+  width: 440px;
+  height: 440px;
+  background: #00e5ff;
+  top: 28%;
+  right: -140px;
+  opacity: 0.2;
+  animation: orbFloat 20s ease-in-out infinite alternate-reverse;
+}
+
+.orb-3 {
+  width: 560px;
+  height: 560px;
+  background: #1d4ed8;
+  bottom: -220px;
+  left: 30%;
+  opacity: 0.22;
+}
+
+@keyframes orbFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, 40px) scale(1.08); }
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 240, 255, 0.015) 4px
+  );
+}
+
+/* ==========================================================================
+   HUD Frames & Reusable Utilities
+   ========================================================================== */
+.hud-frame {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(0, 240, 255, 0.14);
+}
+
+.hud-frame::before,
+.hud-frame::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  border-color: var(--neon-cyan);
+  border-style: solid;
+  opacity: 0.75;
+}
+
+.hud-frame::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: var(--radius-md);
+}
+
+.hud-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: var(--radius-md);
+}
+
+.hud-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.mono-cyan {
+  font-family: var(--font-mono);
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.45);
+}
+
+/* Buttons */
+.btn-neon,
+.btn-outline,
+.btn-ghost,
+.btn-danger-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.45rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.btn-sm {
+  font-size: 0.72rem;
+  padding: 0.52rem 0.95rem;
+}
+
+.btn-neon {
+  background: linear-gradient(135deg, #00e5ff 0%, #0077ff 100%);
+  color: #020a18;
+  border-color: rgba(125, 211, 252, 0.7);
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.35), 0 4px 16px rgba(0, 102, 255, 0.35);
+}
+
+.btn-neon:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px rgba(0, 240, 255, 0.6), 0 8px 24px rgba(0, 119, 255, 0.45);
+  filter: brightness(1.08);
+}
+
+.btn-outline {
+  background: rgba(0, 136, 255, 0.1);
+  color: var(--neon-cyan);
+  border-color: var(--border-glow);
+}
+
+.btn-outline:hover {
+  background: rgba(0, 240, 255, 0.18);
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-sm);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: rgba(10, 28, 60, 0.5);
+  color: var(--text-secondary);
+  border-color: var(--border-subtle);
+}
+
+.btn-ghost:hover {
+  color: var(--text-primary);
+  border-color: var(--border-glow);
+  background: rgba(0, 136, 255, 0.16);
+}
+
+.btn-danger-ghost {
+  background: rgba(255, 77, 109, 0.08);
+  color: #ff859b;
+  border-color: rgba(255, 77, 109, 0.3);
+}
+
+.btn-danger-ghost:hover {
+  background: rgba(255, 77, 109, 0.2);
+  border-color: var(--neon-danger);
+  color: #fff;
+}
+
+/* ==========================================================================
+   Navigation Bar
+   ========================================================================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(2, 8, 22, 0.8);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 74px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-hex {
+  width: 38px;
+  height: 38px;
+  color: var(--neon-cyan);
+  filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.65));
+  display: grid;
+  place-items: center;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  background: linear-gradient(90deg, #ffffff 0%, var(--neon-cyan) 65%, var(--neon-blue) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.nav-link:hover {
+  color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.08);
+}
+
+.nav-link-arena {
+  border: 1px solid var(--border-subtle);
+  background: rgba(0, 136, 255, 0.08);
+  color: var(--text-primary);
+}
+
+.nav-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--neon-cyan);
+  color: #020817;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+}
+
+.kbd-hint {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.1rem 0.38rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(0, 240, 255, 0.08);
+  color: var(--neon-ice);
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.hero {
+  padding: 4.2rem 0 2.8rem;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.38rem 0.9rem;
+  border-radius: 99px;
+  border: 1px solid var(--border-glow);
+  background: rgba(0, 240, 255, 0.07);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--neon-cyan);
+  margin-bottom: 1.25rem;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--neon-cyan);
+  box-shadow: 0 0 10px var(--neon-cyan);
+  animation: pulseGlow 1.8s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.hero-title {
+  margin: 0 0 1.1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+}
+
+.neon-gradient-text {
+  background: linear-gradient(95deg, var(--neon-cyan) 0%, #38bdf8 45%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(0, 212, 255, 0.35));
+}
+
+.hero-subtitle {
+  margin: 0 0 1.8rem;
+  font-size: 1.12rem;
+  color: var(--text-secondary);
+  max-width: 60ch;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+/* Hero Telemetry Widget */
+.hero-telemetry {
+  padding: 1.6rem;
+}
+
+.telemetry-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.status-online {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  padding: 0.2rem 0.6rem;
+  border-radius: 99px;
+  background: rgba(0, 240, 255, 0.12);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  letter-spacing: 0.1em;
+}
+
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.telemetry-stat {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  background: rgba(3, 12, 30, 0.68);
+  border: 1px solid rgba(0, 175, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+}
+
+.stat-label {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+}
+
+.telemetry-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
+}
+
+.telemetry-bar {
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(0, 136, 255, 0.15);
+  overflow: hidden;
+  border: 1px solid rgba(0, 240, 255, 0.22);
+}
+
+.telemetry-bar-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #0066ff, #00f0ff, #7dd3fc);
+  box-shadow: 0 0 14px var(--neon-cyan);
+  animation: shimmerBar 3s ease-in-out infinite alternate;
+}
+
+@keyframes shimmerBar {
+  0% { opacity: 0.8; }
+  100% { opacity: 1; }
+}
+
+/* ==========================================================================
+   Sections & Headings
+   ========================================================================== */
+.section {
+  padding: 2.8rem 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.6rem;
+  flex-wrap: wrap;
+}
+
+.section-header.compact {
+  margin-bottom: 1.25rem;
+}
+
+.section-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--neon-cyan);
+  margin-bottom: 0.25rem;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.section-desc {
+  margin: 0.3rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+/* ==========================================================================
+   Quick Matchups
+   ========================================================================== */
+.matchups-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.matchup-card {
+  position: relative;
+  text-align: left;
+  padding: 1.15rem 1.2rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: all var(--transition-med);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  overflow: hidden;
+}
+
+.matchup-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.12), transparent 60%);
+  opacity: 0;
+  transition: opacity var(--transition-med);
+}
+
+.matchup-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-md);
+  background: var(--bg-card-hover);
+}
+
+.matchup-card:hover::before {
+  opacity: 1;
+}
+
+.matchup-sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--neon-cyan);
+}
+
+.matchup-title {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.matchup-cta {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--neon-ice);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* ==========================================================================
+   Category Tabs & Filter Toolbar
+   ========================================================================== */
+.category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.15rem;
+}
+
+.cat-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.62rem 1.05rem;
+  border-radius: var(--radius-sm);
+  background: rgba(8, 20, 44, 0.68);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.cat-tab svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0.8;
+}
+
+.cat-tab:hover {
+  border-color: var(--border-glow);
+  color: var(--text-primary);
+  background: rgba(0, 136, 255, 0.14);
+}
+
+.cat-tab.active {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(0, 110, 255, 0.25));
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  box-shadow: var(--glow-sm);
+}
+
+.cat-count {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.08rem 0.42rem;
+  border-radius: 99px;
+  background: rgba(0, 240, 255, 0.12);
+  color: var(--neon-ice);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.6rem;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  position: relative;
+  flex: 1 1 280px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--neon-cyan);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.68rem 1rem 0.68rem 2.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(2, 10, 24, 0.78);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-input:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.15);
+}
+
+.toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.cyber-select {
+  padding: 0.64rem 2.1rem 0.64rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: rgba(2, 10, 24, 0.85);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2300f0ff' stroke-width='2.2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  appearance: none;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.cyber-select:focus,
+.cyber-select:hover {
+  border-color: var(--neon-cyan);
+}
+
+.cyber-select option {
+  background: #061229;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Component Cards Grid
+   ========================================================================== */
+.components-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+  gap: 1.25rem;
+}
+
+.comp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+  transition: transform var(--transition-med), border-color var(--transition-med), box-shadow var(--transition-med), background var(--transition-med);
+  overflow: hidden;
+}
+
+.comp-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-glow);
+  background: var(--bg-card-hover);
+  box-shadow: var(--glow-md);
+}
+
+.comp-card.selected {
+  border-color: var(--neon-cyan);
+  background: linear-gradient(165deg, rgba(0, 240, 255, 0.12), rgba(8, 22, 52, 0.86));
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.28), inset 0 0 18px rgba(0, 240, 255, 0.08);
+}
+
+.comp-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.comp-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.badge-cat,
+.badge-tier {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.52rem;
+  border-radius: 5px;
+}
+
+.badge-cat {
+  background: rgba(0, 136, 255, 0.18);
+  border: 1px solid rgba(0, 175, 255, 0.35);
+  color: var(--neon-ice);
+}
+
+.badge-tier {
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  color: var(--neon-cyan);
+}
+
+.score-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  padding: 0.3rem 0.45rem;
+  border-radius: var(--radius-sm);
+  background: rgba(2, 12, 30, 0.85);
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  box-shadow: inset 0 0 12px rgba(0, 240, 255, 0.12);
+}
+
+.score-pill-val {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--neon-cyan);
+}
+
+.score-pill-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.comp-visual-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.9rem;
+}
+
+.comp-icon-box {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.14), rgba(0, 102, 255, 0.18));
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  display: grid;
+  place-items: center;
+  color: var(--neon-cyan);
+}
+
+.comp-icon-box svg {
+  width: 26px;
+  height: 26px;
+}
+
+.comp-brand {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.comp-name {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.comp-name:hover {
+  color: var(--neon-cyan);
+}
+
+.comp-specs-mini {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  background: rgba(2, 10, 24, 0.62);
+  border: 1px solid rgba(0, 175, 255, 0.12);
+}
+
+.mini-spec {
+  display: flex;
+  flex-direction: column;
+}
+
+.mini-spec-k {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.mini-spec-v {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.comp-card-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(0, 175, 255, 0.14);
+}
+
+.comp-price {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.comp-actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.btn-compare-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-glow);
+  background: rgba(0, 136, 255, 0.14);
+  color: var(--neon-cyan);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-compare-toggle:hover {
+  background: rgba(0, 240, 255, 0.22);
+  box-shadow: var(--glow-sm);
+}
+
+.btn-compare-toggle.active {
+  background: var(--neon-cyan);
+  color: #020817;
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.55);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-glow);
+}
+
+.empty-state h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.empty-state p {
+  margin: 0 0 1.2rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Comparison Arena
+   ========================================================================== */
+.arena-section {
+  padding-bottom: 6.5rem;
+}
+
+.arena-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Toggle Switch */
+.cyber-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  padding: 0.44rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: rgba(8, 20, 44, 0.65);
+  border: 1px solid var(--border-subtle);
+  user-select: none;
+}
+
+.cyber-toggle input {
+  display: none;
+}
+
+.toggle-track {
+  width: 34px;
+  height: 18px;
+  border-radius: 99px;
+  background: rgba(0, 136, 255, 0.2);
+  border: 1px solid var(--border-subtle);
+  position: relative;
+  transition: background var(--transition-fast);
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.cyber-toggle input:checked + .toggle-track {
+  background: rgba(0, 240, 255, 0.3);
+  border-color: var(--neon-cyan);
+}
+
+.cyber-toggle input:checked + .toggle-track .toggle-thumb {
+  transform: translateX(16px);
+  background: var(--neon-cyan);
+  box-shadow: 0 0 8px var(--neon-cyan);
+}
+
+.toggle-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* Verdict Strip */
+.verdict-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.verdict-card {
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, rgba(0, 136, 255, 0.14), rgba(6, 16, 38, 0.85));
+  border: 1px solid var(--border-glow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.verdict-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+}
+
+.verdict-winner {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.verdict-detail {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* Visual Analytics Row (Radar + Benchmarks) */
+.analytics-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.analytics-card {
+  padding: 1.4rem;
+}
+
+.analytics-title {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.analytics-sub {
+  margin: 0 0 1.1rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.radar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.radar-svg {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  overflow: visible;
+}
+
+.radar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.1rem;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-primary);
+}
+
+.legend-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+/* Benchmark Bars */
+.bench-group {
+  margin-bottom: 1.25rem;
+}
+
+.bench-group:last-child {
+  margin-bottom: 0;
+}
+
+.bench-group-header {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--neon-ice);
+  margin-bottom: 0.55rem;
+}
+
+.bench-row {
+  display: grid;
+  grid-template-columns: 155px 1fr 78px;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.48rem;
+}
+
+.bench-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bench-track {
+  height: 10px;
+  border-radius: 99px;
+  background: rgba(2, 12, 30, 0.85);
+  border: 1px solid rgba(0, 175, 255, 0.18);
+  overflow: hidden;
+}
+
+.bench-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bench-val {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: right;
+  color: var(--text-primary);
+}
+
+/* Head-to-Head Matrix Table */
+.matrix-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+.matrix-table th,
+.matrix-table td {
+  padding: 0.95rem 1.1rem;
+  border-bottom: 1px solid rgba(0, 175, 255, 0.14);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.matrix-table thead th {
+  background: rgba(4, 14, 34, 0.92);
+  border-bottom: 1px solid var(--border-glow);
+  vertical-align: top;
+}
+
+.matrix-table th:first-child,
+.matrix-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: rgba(5, 15, 36, 0.96);
+  width: 205px;
+  min-width: 180px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-right: 1px solid rgba(0, 175, 255, 0.16);
+}
+
+.matrix-table tbody tr:hover td {
+  background: rgba(0, 136, 255, 0.07);
+}
+
+.matrix-table tbody tr:hover td:first-child {
+  background: rgba(8, 22, 50, 0.98);
+}
+
+.col-header-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.col-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.col-series-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 0.35rem;
+}
+
+.col-remove-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 77, 109, 0.3);
+  color: #ff859b;
+  border-radius: 5px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.col-remove-btn:hover {
+  background: rgba(255, 77, 109, 0.2);
+  color: #fff;
+}
+
+.col-comp-name {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.col-comp-name:hover {
+  color: var(--neon-cyan);
+}
+
+.col-baseline-btn {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.22rem 0.55rem;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(0, 136, 255, 0.1);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.col-baseline-btn:hover {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+}
+
+.col-baseline-btn.is-baseline {
+  background: rgba(0, 240, 255, 0.18);
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  cursor: default;
+}
+
+.cell-val {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.cell-winner {
+  background: rgba(0, 240, 255, 0.08) !important;
+}
+
+.cell-winner .cell-val {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
+}
+
+.win-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  background: rgba(0, 240, 255, 0.2);
+  border: 1px solid rgba(0, 240, 255, 0.55);
+  color: var(--neon-cyan);
+  letter-spacing: 0.06em;
+}
+
+.delta-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.08rem 0.4rem;
+  border-radius: 4px;
+}
+
+.delta-pos {
+  background: rgba(0, 240, 255, 0.14);
+  color: #5eead4;
+}
+
+.delta-neg {
+  background: rgba(255, 77, 109, 0.14);
+  color: #fda4af;
+}
+
+.delta-neutral {
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Floating Comparison Dock
+   ========================================================================== */
+.compare-dock {
+  position: fixed;
+  bottom: 1rem;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.compare-dock-inner {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.78rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: rgba(4, 14, 34, 0.92);
+  border: 1px solid var(--neon-cyan);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65), 0 0 28px rgba(0, 220, 255, 0.25);
+  flex-wrap: wrap;
+}
+
+.dock-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.dock-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.dock-slots-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.dock-items {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.dock-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.65rem;
+  border-radius: 99px;
+  background: rgba(0, 136, 255, 0.16);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.dock-chip-remove {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.dock-chip-remove:hover {
+  color: var(--neon-danger);
+}
+
+.dock-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+/* ==========================================================================
+   Modal
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(1, 5, 14, 0.8);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  overflow-y: auto;
+}
+
+.modal-card {
+  width: min(760px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 2rem;
+  background: var(--bg-surface-strong);
+  border-color: var(--border-glow);
+}
+
+.modal-close {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(0, 136, 255, 0.1);
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.modal-close:hover {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  box-shadow: var(--glow-sm);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-right: 2.5rem;
+}
+
+.modal-title {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.modal-scores-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 1.4rem;
+}
+
+.modal-score-box {
+  padding: 0.7rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: rgba(2, 10, 26, 0.78);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+}
+
+.modal-score-num {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--neon-cyan);
+}
+
+.modal-score-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.modal-highlights {
+  margin: 0 0 1.4rem;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.modal-highlights li {
+  padding-left: 1.25rem;
+  position: relative;
+  color: var(--text-secondary);
+}
+
+.modal-highlights li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--neon-cyan);
+}
+
+.modal-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+
+.modal-spec-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.62rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(2, 10, 24, 0.7);
+  border: 1px solid rgba(0, 175, 255, 0.14);
+}
+
+.modal-spec-k {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.modal-spec-v {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   Toast Notifications
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  top: 86px;
+  right: 1.25rem;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  min-width: 260px;
+  max-width: 360px;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  background: rgba(4, 15, 36, 0.95);
+  border: 1px solid var(--neon-cyan);
+  box-shadow: var(--glow-sm);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  animation: toastIn 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toast.toast-warn {
+  border-color: #38bdf8;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(2, 6, 17, 0.88);
+  padding: 2rem 0 4.5rem;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.footer-note {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+  .matchups-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+  .verdict-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .container {
+    width: min(1280px, 100% - 1.5rem);
+  }
+  .nav-links {
+    display: none;
+  }
+  .hide-mobile {
+    display: none;
+  }
+  .matchups-grid {
+    grid-template-columns: 1fr;
+  }
+  .modal-scores-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .modal-specs-grid {
+    grid-template-columns: 1fr;
+  }
+  .bench-row {
+    grid-template-columns: 115px 1fr 68px;
+  }
+}
+
+
+/* ==========================================================================
+   V2 UPGRADE: Component Images, Versus-Style Insights & PC Builder
+   ========================================================================== */
+
+.nav-badge-blue {
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  color: #eaf6ff;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.55);
+}
+
+/* Catalog Card Hardware Image */
+.comp-media {
+  position: relative;
+  width: calc(100% + 2.5rem);
+  margin: -1.25rem -1.25rem 1rem -1.25rem;
+  height: 158px;
+  overflow: hidden;
+  background: #030917;
+  border-bottom: 1px solid rgba(0, 175, 255, 0.22);
+  cursor: pointer;
+}
+
+.comp-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), filter 300ms ease;
+}
+
+.comp-card:hover .comp-media img {
+  transform: scale(1.06);
+  filter: brightness(1.08);
+}
+
+.comp-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(2, 6, 17, 0.35) 0%, transparent 45%, rgba(3, 10, 24, 0.88) 100%);
+  pointer-events: none;
+}
+
+.comp-media-top {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.comp-media-bottom {
+  position: absolute;
+  bottom: 0.55rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.comp-build-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.48rem 0.68rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  background: rgba(37, 99, 235, 0.16);
+  color: var(--neon-ice);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.comp-build-btn:hover {
+  border-color: var(--neon-cyan);
+  background: rgba(0, 136, 255, 0.28);
+  color: #fff;
+}
+
+.comp-build-btn.in-build {
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+  border-color: var(--neon-ice);
+  color: #fff;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+}
+
+/* Modal Hardware Image Banner */
+.modal-hero-img {
+  width: 100%;
+  height: 210px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-glow);
+  margin-bottom: 1.25rem;
+  position: relative;
+  background: #030917;
+}
+
+.modal-hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-hero-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(4, 12, 30, 0.85) 100%);
+  pointer-events: none;
+}
+
+/* Comparison Column Thumbnail */
+.col-thumb {
+  width: 100%;
+  height: 82px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 175, 255, 0.26);
+  background: #030917;
+  cursor: pointer;
+}
+
+.col-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-med);
+}
+
+.col-thumb:hover img {
+  transform: scale(1.06);
+}
+
+/* Versus-Style "Why X is Better" Section */
+.versus-section {
+  margin-bottom: 1.5rem;
+}
+
+.versus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.1rem;
+}
+
+.versus-card {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.versus-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(0, 175, 255, 0.16);
+}
+
+.score-ring {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.score-ring svg {
+  width: 58px;
+  height: 58px;
+  transform: rotate(-90deg);
+}
+
+.score-ring-val {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.versus-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.versus-card-sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--neon-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.versus-reasons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.versus-reasons li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.versus-check {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: rgba(0, 240, 255, 0.15);
+  border: 1px solid rgba(0, 240, 255, 0.5);
+  color: var(--neon-cyan);
+  display: grid;
+  place-items: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.versus-reason-detail {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  margin-top: 0.12rem;
+}
+
+/* ==========================================================================
+   PC Builder Section ("RIG ARCHITECT")
+   ========================================================================== */
+.builder-section {
+  padding-top: 1.5rem;
+  padding-bottom: 6.5rem;
+}
+
+.build-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.preset-btn {
+  text-align: left;
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.preset-btn:hover {
+  border-color: var(--neon-cyan);
+  background: var(--bg-card-hover);
+  box-shadow: var(--glow-sm);
+  transform: translateY(-2px);
+}
+
+.preset-name {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.preset-tag {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.preset-price {
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--neon-cyan);
+}
+
+.builder-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 1.4rem;
+  align-items: start;
+}
+
+.builder-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.build-slot {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.build-slot.filled {
+  border-color: rgba(0, 240, 255, 0.38);
+  background: linear-gradient(135deg, rgba(0, 136, 255, 0.1), rgba(8, 20, 44, 0.78));
+}
+
+.build-slot.slot-error {
+  border-color: var(--neon-danger);
+  box-shadow: 0 0 18px rgba(255, 77, 109, 0.24);
+}
+
+.slot-thumb {
+  width: 96px;
+  height: 62px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 175, 255, 0.25);
+  background: rgba(2, 10, 24, 0.85);
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+}
+
+.slot-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.slot-thumb svg {
+  width: 26px;
+  height: 26px;
+  opacity: 0.65;
+}
+
+.slot-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.slot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.slot-category-lbl {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+}
+
+.slot-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.slot-select {
+  width: 100%;
+}
+
+.slot-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.45rem;
+}
+
+.slot-price {
+  font-family: var(--font-mono);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Builder Telemetry Sticky Sidebar */
+.builder-telemetry {
+  position: sticky;
+  top: 90px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.rig-total-box {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.rig-total-price {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 900;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 18px rgba(0, 240, 255, 0.38);
+  line-height: 1;
+}
+
+.rig-score-badge {
+  text-align: right;
+}
+
+.rig-score-num {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.gauge-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.gauge-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.gauge-track {
+  height: 10px;
+  border-radius: 99px;
+  background: rgba(2, 10, 24, 0.85);
+  border: 1px solid rgba(0, 175, 255, 0.22);
+  overflow: hidden;
+}
+
+.gauge-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 400ms ease, background 300ms ease;
+}
+
+.gauge-ok {
+  background: linear-gradient(90deg, #0077ff, #00f0ff);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+}
+
+.gauge-warn {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.45);
+}
+
+.gauge-danger {
+  background: linear-gradient(90deg, #e11d48, #ff4d6d);
+  box-shadow: 0 0 12px rgba(255, 77, 109, 0.55);
+}
+
+.diag-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.diag-item {
+  padding: 0.62rem 0.8rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  border: 1px solid transparent;
+}
+
+.diag-pass {
+  background: rgba(0, 240, 255, 0.08);
+  border-color: rgba(0, 240, 255, 0.25);
+  color: var(--text-primary);
+}
+
+.diag-warn {
+  background: rgba(251, 191, 36, 0.1);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: #fde68a;
+}
+
+.diag-error {
+  background: rgba(255, 77, 109, 0.12);
+  border-color: rgba(255, 77, 109, 0.45);
+  color: #fecdd3;
+}
+
+.tier-chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.tier-chip {
+  padding: 0.55rem 0.4rem;
+  border-radius: var(--radius-sm);
+  background: rgba(2, 10, 24, 0.72);
+  border: 1px solid rgba(0, 175, 255, 0.18);
+  text-align: center;
+}
+
+.tier-chip-res {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+.tier-chip-fps {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--neon-cyan);
+  margin-top: 2px;
+}
+
+@media (max-width: 1024px) {
+  .build-presets-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .builder-layout {
+    grid-template-columns: 1fr;
+  }
+  .builder-telemetry {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .build-presets-grid {
+    grid-template-columns: 1fr;
+  }
+  .build-slot {
+    grid-template-columns: 1fr;
+  }
+  .slot-thumb {
+    width: 100%;
+    height: 110px;
+  }
+  .slot-right {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+
+/* Street Price vs MSRP Delta Tags */
+.comp-price-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.price-delta-tag {
+  display: inline-block;
+  width: fit-content;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.1rem 0.38rem;
+  border-radius: 4px;
+}
+
+.price-up {
+  background: rgba(255, 77, 109, 0.16);
+  border: 1px solid rgba(255, 77, 109, 0.45);
+  color: #fda4af;
+}
+
+.price-down {
+  background: rgba(0, 240, 255, 0.14);
+  border: 1px solid rgba(0, 240, 255, 0.45);
+  color: #5eead4;
+}
+
+.price-flat {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: var(--neon-ice);
+}
+
+  </style>
+</head>
+<body>
+  <!-- Futuristic Background Layers -->
+  <div class="bg-layers" aria-hidden="true">
+    <canvas id="bg-particles"></canvas>
+    <div class="cyber-grid"></div>
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="scanlines"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="navbar" id="top">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand-logo" aria-label="PC-COMPARE Home">
+        <span class="logo-hex">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="18,2 33,10 33,26 18,34 3,26 3,10" stroke="currentColor" stroke-width="2" fill="rgba(0,240,255,0.08)" />
+            <polygon points="18,8 27,13 27,23 18,28 9,23 9,13" stroke="currentColor" stroke-width="1.5" fill="rgba(0,136,255,0.18)" />
+            <circle cx="18" cy="18" r="3" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">PC-COMPARE</span>
+          <span class="brand-sub">TELEMETRY MATRIX v2.6</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#matchups" class="nav-link">Matchups</a>
+        <a href="#catalog" class="nav-link">Catalog</a>
+        <a href="#arena" class="nav-link nav-link-arena">
+          <span>Compare</span>
+          <span class="nav-badge" id="nav-compare-count">0</span>
+        </a>
+        <a href="#builder" class="nav-link nav-link-arena">
+          <span>PC Builder</span>
+          <span class="nav-badge nav-badge-blue" id="nav-build-count">0/6</span>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-ghost btn-sm" id="btn-quick-search" title="Focus search (Press /)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="hide-mobile">Search</span>
+          <kbd class="kbd-hint hide-mobile">/</kbd>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="hud-pill">
+            <span class="pulse-dot"></span>
+            <span>LIVE HARDWARE BENCHMARK ENGINE</span>
+          </div>
+          <h1 class="hero-title">
+            BENCHMARK &amp; COMPARE <span class="neon-gradient-text">NEXT-GEN PC</span> HARDWARE
+          </h1>
+          <p class="hero-subtitle">
+            Analyze flagship GPUs, CPUs, DDR5 memory, PCIe 5.0 NVMe drives, motherboards, and PSUs side-by-side with live radar telemetry, automatic winner detection, and exact percentage deltas.
+          </p>
+          <div class="hero-cta">
+            <a href="#catalog" class="btn-neon">
+              <span>Explore 60 Parts</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#arena" class="btn-outline">
+              <span>Compare Arena</span>
+            </a>
+            <a href="#builder" class="btn-outline">
+              <span>PC Builder</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-telemetry hud-frame">
+          <div class="telemetry-header">
+            <span class="mono-label">SYS // MATRIX STATUS</span>
+            <span class="status-online">ONLINE</span>
+          </div>
+          <div class="telemetry-grid">
+            <div class="telemetry-stat">
+              <span class="stat-value" id="stat-total-parts">26</span>
+              <span class="stat-label">Verified Parts</span>
+            </div>
+            <div class="telemetry-stat">
+              <span class="stat-value">6</span>
+              <span class="stat-label">Hardware Classes</span>
+            </div>
+            <div class="telemetry-stat">
+              <span class="stat-value">4-WAY</span>
+              <span class="stat-label">Live Comparison</span>
+            </div>
+            <div class="telemetry-stat">
+              <span class="stat-value">REAL-TIME</span>
+              <span class="stat-label">Delta &amp; Radar HUD</span>
+            </div>
+          </div>
+          <div class="telemetry-bar-wrap">
+            <div class="telemetry-bar-labels">
+              <span>NEURAL BENCHMARK SYNC</span>
+              <span class="mono-cyan">100.0%</span>
+            </div>
+            <div class="telemetry-bar">
+              <div class="telemetry-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Matchups Section -->
+    <section class="section matchups-section" id="matchups">
+      <div class="container">
+        <div class="section-header compact">
+          <div>
+            <span class="section-eyebrow">INSTANT PRESETS</span>
+            <h2 class="section-title">Quick Matchups</h2>
+          </div>
+          <p class="section-desc">Load a curated head-to-head showdown directly into the Comparison Arena.</p>
+        </div>
+        <div class="matchups-grid" id="matchups-grid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Hardware Catalog Section -->
+    <section class="section catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">COMPONENT DATABASE</span>
+            <h2 class="section-title">Hardware Catalog</h2>
+          </div>
+          <div class="catalog-counter mono-label" id="catalog-results-count">Showing 26 components</div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Component Categories">
+          <!-- Populated by app.js -->
+        </div>
+
+        <!-- Filter & Sort Bar -->
+        <div class="toolbar hud-panel">
+          <div class="search-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Search RTX 5090, 9800X3D, DDR5, Samsung, PCIe 5.0..."
+              autocomplete="off"
+              aria-label="Search PC components"
+            />
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="select-wrap">
+              <label for="brand-filter" class="sr-only">Filter by Brand</label>
+              <select id="brand-filter" class="cyber-select">
+                <option value="all">All Brands</option>
+              </select>
+            </div>
+
+            <div class="select-wrap">
+              <label for="sort-select" class="sr-only">Sort Components</label>
+              <select id="sort-select" class="cyber-select">
+                <option value="overall-desc">Sort: Overall Score (High → Low)</option>
+                <option value="perf-desc">Sort: Performance (High → Low)</option>
+                <option value="value-desc">Sort: Best Value (High → Low)</option>
+                <option value="price-asc">Sort: Price (Low → High)</option>
+                <option value="price-desc">Sort: Price (High → Low)</option>
+                <option value="year-desc">Sort: Newest Release</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn-ghost btn-sm" id="btn-reset-filters">Reset</button>
+          </div>
+        </div>
+
+        <!-- Component Cards Grid -->
+        <div class="components-grid" id="components-grid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Arena Section -->
+    <section class="section arena-section" id="arena">
+      <div class="container">
+        <div class="section-header arena-header">
+          <div>
+            <span class="section-eyebrow">SIDE-BY-SIDE TELEMETRY</span>
+            <h2 class="section-title">Comparison Arena</h2>
+            <p class="section-desc" id="arena-subtitle">Compare up to 4 components in the same class with automatic winner highlighting and baseline deltas.</p>
+          </div>
+
+          <div class="arena-controls" id="arena-controls">
+            <div class="quick-add-wrap" id="quick-add-wrap">
+              <label for="arena-add-select" class="sr-only">Add component to comparison</label>
+              <select id="arena-add-select" class="cyber-select">
+                <option value="">+ Add Component...</option>
+              </select>
+            </div>
+
+            <label class="cyber-toggle" title="Show only specifications that differ">
+              <input type="checkbox" id="toggle-diff-only" />
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              <span class="toggle-label">Diffs Only</span>
+            </label>
+
+            <button type="button" class="btn-outline btn-sm" id="btn-copy-summary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy Report</span>
+            </button>
+
+            <button type="button" class="btn-danger-ghost btn-sm" id="btn-clear-compare">Clear</button>
+          </div>
+        </div>
+
+        <!-- Arena Content Mount -->
+        <div id="arena-content">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PC Builder Section (RIG ARCHITECT) -->
+    <section class="section builder-section" id="builder">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">SYSTEM CONFIGURATOR &amp; COMPATIBILITY</span>
+            <h2 class="section-title">Rig Architect // PC Builder</h2>
+            <p class="section-desc">Assemble your custom PC with live socket &amp; RAM compatibility checks, peak wattage headroom, and CPU/GPU bottleneck analysis.</p>
+          </div>
+          <div class="arena-controls">
+            <button type="button" class="btn-outline btn-sm" id="btn-copy-build">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy Build</span>
+            </button>
+            <button type="button" class="btn-danger-ghost btn-sm" id="btn-clear-build">Reset Rig</button>
+          </div>
+        </div>
+
+        <!-- Preset Builds Strip -->
+        <div class="build-presets-grid" id="build-presets-grid">
+          <!-- Populated by app.js -->
+        </div>
+
+        <!-- Main Builder Workspace -->
+        <div class="builder-layout">
+          <div class="builder-slots" id="builder-slots">
+            <!-- 6 Hardware Slots populated by app.js -->
+          </div>
+          <aside class="builder-telemetry hud-frame" id="builder-telemetry">
+            <!-- Live Compatibility, Wattage Gauge, Bottleneck & Price Summary -->
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Comparison Dock -->
+  <aside class="compare-dock hidden" id="compare-dock" aria-label="Selected components for comparison">
+    <div class="container compare-dock-inner">
+      <div class="dock-left">
+        <div class="dock-label">
+          <span class="mono-cyan" id="dock-category-tag">GPU</span>
+          <span>COMPARE DOCK</span>
+          <span class="dock-slots-count" id="dock-slots-count">0 / 4</span>
+        </div>
+        <div class="dock-items" id="dock-items">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+      <div class="dock-actions">
+        <button type="button" class="btn-ghost btn-sm" id="dock-clear-btn">Clear</button>
+        <a href="#arena" class="btn-neon btn-sm" id="dock-compare-btn">
+          <span>Compare Now</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Component Detail Modal -->
+  <div class="modal-backdrop hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card hud-frame">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close specifications modal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div id="modal-body">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-title">PC-COMPARE</span>
+        <span class="footer-note">Futuristic Hardware Telemetry &amp; Side-by-Side Comparison Matrix</span>
+      </div>
+      <div class="footer-meta mono-label">
+        <span>ALL SPECS &amp; INDICES FOR COMPARISON REFERENCE</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+
+
+// PC-COMPARE Expanded Component Database (60 Verified Components — 10 per Class)
+// All performance scores are normalized 0-100 indices for side-by-side comparison.
+
+const CATEGORIES = {
+  gpu: {
+    id: 'gpu',
+    label: 'GPUs',
+    fullName: 'Graphics Cards',
+    unitLabel: 'Graphics Processing Unit',
+    benchmarks: [
+      { key: 'gaming4k', label: '4K Gaming Index', unit: 'pts', max: 100 },
+      { key: 'rayTracing', label: 'Ray Tracing Index', unit: 'pts', max: 100 },
+      { key: 'aiCompute', label: 'AI / Compute', unit: 'TOPS', max: 3500 }
+    ],
+    specSchema: [
+      { key: 'architecture', label: 'Architecture', type: 'text' },
+      { key: 'vram', label: 'VRAM', type: 'number', unit: 'GB', higherIsBetter: true },
+      { key: 'memoryType', label: 'Memory Type', type: 'text' },
+      { key: 'memoryBus', label: 'Memory Bus', type: 'number', unit: 'bit', higherIsBetter: true },
+      { key: 'boostClock', label: 'Boost Clock', type: 'number', unit: 'MHz', higherIsBetter: true },
+      { key: 'cores', label: 'Shading Units / Cores', type: 'number', unit: '', higherIsBetter: true },
+      { key: 'tdp', label: 'TDP / Power Draw', type: 'number', unit: 'W', higherIsBetter: false },
+      { key: 'pcie', label: 'Interface', type: 'text' },
+      { key: 'price', label: 'Street Price', type: 'currency', unit: '$', higherIsBetter: false }
+    ]
+  },
+  cpu: {
+    id: 'cpu',
+    label: 'CPUs',
+    fullName: 'Processors',
+    unitLabel: 'Central Processing Unit',
+    benchmarks: [
+      { key: 'singleCore', label: 'Single-Core Index', unit: 'pts', max: 100 },
+      { key: 'multiCore', label: 'Multi-Core Index', unit: 'pts', max: 100 },
+      { key: 'gaming', label: 'Gaming Index', unit: 'pts', max: 100 }
+    ],
+    specSchema: [
+      { key: 'socket', label: 'Socket', type: 'text' },
+      { key: 'cores', label: 'Total Cores', type: 'number', unit: 'Cores', higherIsBetter: true },
+      { key: 'threads', label: 'Threads', type: 'number', unit: 'Threads', higherIsBetter: true },
+      { key: 'baseClock', label: 'Base Clock', type: 'number', unit: 'GHz', higherIsBetter: true },
+      { key: 'boostClock', label: 'Max Boost Clock', type: 'number', unit: 'GHz', higherIsBetter: true },
+      { key: 'l3Cache', label: 'L3 Cache', type: 'number', unit: 'MB', higherIsBetter: true },
+      { key: 'tdp', label: 'TDP', type: 'number', unit: 'W', higherIsBetter: false },
+      { key: 'process', label: 'Lithography', type: 'text' },
+      { key: 'price', label: 'Street Price', type: 'currency', unit: '$', higherIsBetter: false }
+    ]
+  },
+  ram: {
+    id: 'ram',
+    label: 'RAM',
+    fullName: 'Memory Kits',
+    unitLabel: 'System Memory (DDR5)',
+    benchmarks: [
+      { key: 'bandwidth', label: 'Read Bandwidth', unit: 'GB/s', max: 135 },
+      { key: 'latencyScore', label: 'Low-Latency Score', unit: 'pts', max: 100 },
+      { key: 'gamingImpact', label: 'Gaming Uplift Index', unit: 'pts', max: 100 }
+    ],
+    specSchema: [
+      { key: 'generation', label: 'Generation', type: 'text' },
+      { key: 'capacity', label: 'Total Capacity', type: 'number', unit: 'GB', higherIsBetter: true },
+      { key: 'modules', label: 'Kit Configuration', type: 'text' },
+      { key: 'speed', label: 'Data Rate', type: 'number', unit: 'MT/s', higherIsBetter: true },
+      { key: 'casLatency', label: 'CAS Latency (CL)', type: 'number', unit: 'CL', higherIsBetter: false },
+      { key: 'voltage', label: 'Voltage', type: 'number', unit: 'V', higherIsBetter: false },
+      { key: 'profile', label: 'OC Profile', type: 'text' },
+      { key: 'price', label: 'Street Price', type: 'currency', unit: '$', higherIsBetter: false }
+    ]
+  },
+  storage: {
+    id: 'storage',
+    label: 'Storage',
+    fullName: 'NVMe SSDs',
+    unitLabel: 'Solid State Drive',
+    benchmarks: [
+      { key: 'seqRead', label: 'Sequential Read', unit: 'MB/s', max: 15000 },
+      { key: 'seqWrite', label: 'Sequential Write', unit: 'MB/s', max: 14000 },
+      { key: 'randomIops', label: 'Random 4K Read', unit: 'K IOPS', max: 2400 }
+    ],
+    specSchema: [
+      { key: 'interface', label: 'Interface', type: 'text' },
+      { key: 'capacity', label: 'Capacity', type: 'number', unit: 'TB', higherIsBetter: true },
+      { key: 'seqRead', label: 'Max Seq. Read', type: 'number', unit: 'MB/s', higherIsBetter: true },
+      { key: 'seqWrite', label: 'Max Seq. Write', type: 'number', unit: 'MB/s', higherIsBetter: true },
+      { key: 'tbw', label: 'Endurance', type: 'number', unit: 'TBW', higherIsBetter: true },
+      { key: 'dramCache', label: 'DRAM Cache', type: 'text' },
+      { key: 'formFactor', label: 'Form Factor', type: 'text' },
+      { key: 'price', label: 'Street Price', type: 'currency', unit: '$', higherIsBetter: false }
+    ]
+  },
+  motherboard: {
+    id: 'motherboard',
+    label: 'Motherboards',
+    fullName: 'Motherboards',
+    unitLabel: 'System Mainboard',
+    benchmarks: [
+      { key: 'vrmScore', label: 'VRM Thermal Score', unit: 'pts', max: 100 },
+      { key: 'connectivity', label: 'I/O & Connectivity', unit: 'pts', max: 100 },
+      { key: 'ocHeadroom', label: 'OC Headroom', unit: 'pts', max: 100 }
+    ],
+    specSchema: [
+      { key: 'socket', label: 'CPU Socket', type: 'text' },
+      { key: 'chipset', label: 'Chipset', type: 'text' },
+      { key: 'formFactor', label: 'Form Factor', type: 'text' },
+      { key: 'vrmPhases', label: 'VRM Power Stages', type: 'number', unit: 'Phases', higherIsBetter: true },
+      { key: 'm2Slots', label: 'M.2 NVMe Slots', type: 'number', unit: 'Slots', higherIsBetter: true },
+      { key: 'maxRamSpeed', label: 'Max RAM Speed', type: 'number', unit: 'MT/s', higherIsBetter: true },
+      { key: 'networking', label: 'Networking', type: 'text' },
+      { key: 'price', label: 'Street Price', type: 'currency', unit: '$', higherIsBetter: false }
+    ]
+  },
+  psu: {
+    id: 'psu',
+    label: 'PSUs',
+    fullName: 'Power Supplies',
+    unitLabel: 'Power Supply Unit',
+    benchmarks: [
+      { key: 'efficiencyPct', label: 'Peak Efficiency', unit: '%', max: 100 },
+      { key: 'rippleControl', label: 'Voltage Stability', unit: 'pts', max: 100 },
+      { key: 'acoustics', label: 'Quiet Operation', unit: 'pts', max: 100 }
+    ],
+    specSchema: [
+      { key: 'wattage', label: 'Continuous Power', type: 'number', unit: 'W', higherIsBetter: true },
+      { key: 'efficiencyRating', label: 'Certification', type: 'text' },
+      { key: 'atxStandard', label: 'ATX Standard', type: 'text' },
+      { key: 'pcie5Connectors', label: '12V-2x6 Cables', type: 'number', unit: 'Cables', higherIsBetter: true },
+      { key: 'modularity', label: 'Modularity', type: 'text' },
+      { key: 'warranty', label: 'Warranty', type: 'number', unit: 'Years', higherIsBetter: true },
+      { key: 'price', label: 'Street Price', type: 'currency', unit: '$', higherIsBetter: false }
+    ]
+  }
+};
+
+const COMPONENTS = [
+  // ===================== GPUs (10) =====================
+  {
+    id: 'rtx-5090',
+    name: 'GeForce RTX 5090',
+    brand: 'NVIDIA',
+    category: 'gpu',
+    tier: 'Flagship',
+    year: 2025,
+    price: 6200,
+    msrp: 1999,
+    streetRange: '$5,800 – $6,600',
+    image: 'images/gpu-flagship.jpg',
+    scores: { overall: 99, performance: 100, efficiency: 74, value: 68, features: 99 },
+    benchmarks: { gaming4k: 100, rayTracing: 100, aiCompute: 3352 },
+    specs: {
+      architecture: 'Blackwell (GB202)',
+      vram: 32,
+      memoryType: 'GDDR7',
+      memoryBus: 512,
+      boostClock: 2407,
+      cores: 21760,
+      tdp: 575,
+      pcie: 'PCIe 5.0 x16',
+      price: 6200
+    },
+    highlights: [
+      '32GB ultra-fast GDDR7 on a 512-bit bus',
+      'DLSS 4 Multi Frame Generation & 5th-gen Tensor Cores',
+      'Unmatched 4K 240Hz & local AI inference throughput'
+    ]
+  },
+  {
+    id: 'rtx-5080',
+    name: 'GeForce RTX 5080',
+    brand: 'NVIDIA',
+    category: 'gpu',
+    tier: 'Enthusiast',
+    year: 2025,
+    price: 2125,
+    msrp: 999,
+    streetRange: '$2,000 – $2,250',
+    image: 'images/gpu-flagship.jpg',
+    scores: { overall: 89, performance: 86, efficiency: 86, value: 84, features: 98 },
+    benchmarks: { gaming4k: 82, rayTracing: 85, aiCompute: 1801 },
+    specs: {
+      architecture: 'Blackwell (GB203)',
+      vram: 16,
+      memoryType: 'GDDR7',
+      memoryBus: 256,
+      boostClock: 2617,
+      cores: 10752,
+      tdp: 360,
+      pcie: 'PCIe 5.0 x16',
+      price: 2125
+    },
+    highlights: [
+      'High-clocked GDDR7 memory at 30 Gbps',
+      'Full DLSS 4 neural rendering feature stack',
+      'Strong 4K gaming performance under $1,000'
+    ]
+  },
+  {
+    id: 'rtx-5070-ti',
+    name: 'GeForce RTX 5070 Ti',
+    brand: 'NVIDIA',
+    category: 'gpu',
+    tier: 'Enthusiast',
+    year: 2025,
+    price: 1400,
+    msrp: 749,
+    streetRange: '$1,350 – $1,450',
+    image: 'images/gpu-flagship.jpg',
+    scores: { overall: 87, performance: 80, efficiency: 90, value: 90, features: 96 },
+    benchmarks: { gaming4k: 75, rayTracing: 78, aiCompute: 1406 },
+    specs: {
+      architecture: 'Blackwell (GB203)',
+      vram: 16,
+      memoryType: 'GDDR7',
+      memoryBus: 256,
+      boostClock: 2452,
+      cores: 8960,
+      tdp: 300,
+      pcie: 'PCIe 5.0 x16',
+      price: 1400
+    },
+    highlights: [
+      '16GB GDDR7 sweet spot for 1440p Ultra & 4K DLSS 4',
+      'Balanced 300W power draw with high efficiency',
+      'Dual 9th-gen NVENC encoders for creators'
+    ]
+  },
+  {
+    id: 'rtx-5070',
+    name: 'GeForce RTX 5070',
+    brand: 'NVIDIA',
+    category: 'gpu',
+    tier: 'Performance',
+    year: 2025,
+    price: 800,
+    msrp: 549,
+    streetRange: '$750 – $850',
+    image: 'images/gpu-performance.jpg',
+    scores: { overall: 82, performance: 71, efficiency: 92, value: 89, features: 95 },
+    benchmarks: { gaming4k: 64, rayTracing: 69, aiCompute: 988 },
+    specs: {
+      architecture: 'Blackwell (GB205)',
+      vram: 12,
+      memoryType: 'GDDR7',
+      memoryBus: 192,
+      boostClock: 2512,
+      cores: 6144,
+      tdp: 250,
+      pcie: 'PCIe 5.0 x16',
+      price: 800
+    },
+    highlights: [
+      'Compact 250W Blackwell card for high-refresh 1440p',
+      'Full DLSS 4 Multi Frame Generation at $549',
+      'Quiet dual-slot friendly thermal envelope'
+    ]
+  },
+  {
+    id: 'rtx-4090',
+    name: 'GeForce RTX 4090',
+    brand: 'NVIDIA',
+    category: 'gpu',
+    tier: 'Flagship',
+    year: 2022,
+    price: 4250,
+    msrp: 1599,
+    streetRange: '$3,500 – $4,999',
+    image: 'images/gpu-flagship.jpg',
+    scores: { overall: 92, performance: 91, efficiency: 84, value: 74, features: 92 },
+    benchmarks: { gaming4k: 87, rayTracing: 88, aiCompute: 1321 },
+    specs: {
+      architecture: 'Ada Lovelace (AD102)',
+      vram: 24,
+      memoryType: 'GDDR6X',
+      memoryBus: 384,
+      boostClock: 2520,
+      cores: 16384,
+      tdp: 450,
+      pcie: 'PCIe 4.0 x16',
+      price: 4250
+    },
+    highlights: [
+      '24GB GDDR6X still excels at 4K & 3D rendering',
+      'Mature driver ecosystem & great thermal efficiency',
+      'Proven powerhouse for CUDA & creative suites'
+    ]
+  },
+  {
+    id: 'rtx-4080-super',
+    name: 'GeForce RTX 4080 Super',
+    brand: 'NVIDIA',
+    category: 'gpu',
+    tier: 'Enthusiast',
+    year: 2024,
+    price: 1300,
+    msrp: 999,
+    streetRange: '$1,200 – $1,400',
+    image: 'images/gpu-flagship.jpg',
+    scores: { overall: 84, performance: 79, efficiency: 89, value: 80, features: 91 },
+    benchmarks: { gaming4k: 74, rayTracing: 78, aiCompute: 836 },
+    specs: {
+      architecture: 'Ada Lovelace (AD103)',
+      vram: 16,
+      memoryType: 'GDDR6X',
+      memoryBus: 256,
+      boostClock: 2550,
+      cores: 10240,
+      tdp: 320,
+      pcie: 'PCIe 4.0 x16',
+      price: 1300
+    },
+    highlights: [
+      'Excellent performance-per-watt at 320W TDP',
+      'Whisper-quiet cooling headroom across AIB models',
+      'Dual AV1 hardware encoders for streaming'
+    ]
+  },
+  {
+    id: 'rx-9070-xt',
+    name: 'Radeon RX 9070 XT',
+    brand: 'AMD',
+    category: 'gpu',
+    tier: 'Performance',
+    year: 2025,
+    price: 930,
+    msrp: 599,
+    streetRange: '$900 – $960',
+    image: 'images/gpu-performance.jpg',
+    scores: { overall: 86, performance: 78, efficiency: 88, value: 96, features: 88 },
+    benchmarks: { gaming4k: 73, rayTracing: 72, aiCompute: 779 },
+    specs: {
+      architecture: 'RDNA 4 (Navi 48)',
+      vram: 16,
+      memoryType: 'GDDR6',
+      memoryBus: 256,
+      boostClock: 2970,
+      cores: 4096,
+      tdp: 304,
+      pcie: 'PCIe 5.0 x16',
+      price: 930
+    },
+    highlights: [
+      'Standout price-to-performance champion at $599',
+      'Major RDNA 4 ray tracing & FSR 4 ML upscaling leap',
+      '16GB VRAM ideal for 1440p Ultra & 4K gaming'
+    ]
+  },
+  {
+    id: 'rx-9070',
+    name: 'Radeon RX 9070',
+    brand: 'AMD',
+    category: 'gpu',
+    tier: 'Performance',
+    year: 2025,
+    price: 805,
+    msrp: 549,
+    streetRange: '$780 – $830',
+    image: 'images/gpu-performance.jpg',
+    scores: { overall: 83, performance: 72, efficiency: 94, value: 93, features: 87 },
+    benchmarks: { gaming4k: 66, rayTracing: 66, aiCompute: 580 },
+    specs: {
+      architecture: 'RDNA 4 (Navi 48)',
+      vram: 16,
+      memoryType: 'GDDR6',
+      memoryBus: 256,
+      boostClock: 2520,
+      cores: 3584,
+      tdp: 220,
+      pcie: 'PCIe 5.0 x16',
+      price: 805
+    },
+    highlights: [
+      'Ultra-efficient 220W TDP with full 16GB VRAM',
+      'Cool, quiet operation for compact SFF builds',
+      'FSR 4 AI upscaling & DisplayPort 2.1a support'
+    ]
+  },
+  {
+    id: 'rx-7900-xtx',
+    name: 'Radeon RX 7900 XTX',
+    brand: 'AMD',
+    category: 'gpu',
+    tier: 'Enthusiast',
+    year: 2022,
+    price: 1025,
+    msrp: 899,
+    streetRange: '$950 – $1,100',
+    image: 'images/gpu-flagship.jpg',
+    scores: { overall: 84, performance: 81, efficiency: 79, value: 86, features: 82 },
+    benchmarks: { gaming4k: 78, rayTracing: 64, aiCompute: 614 },
+    specs: {
+      architecture: 'RDNA 3 (Navi 31)',
+      vram: 24,
+      memoryType: 'GDDR6',
+      memoryBus: 384,
+      boostClock: 2500,
+      cores: 6144,
+      tdp: 355,
+      pcie: 'PCIe 4.0 x16',
+      price: 1025
+    },
+    highlights: [
+      'Generous 24GB VRAM on a 384-bit memory interface',
+      'High rasterization throughput for 4K high-refresh',
+      'DisplayPort 2.1 support out of the box'
+    ]
+  },
+  {
+    id: 'arc-b580',
+    name: 'Arc B580 Limited Edition',
+    brand: 'Intel',
+    category: 'gpu',
+    tier: 'Budget',
+    year: 2024,
+    price: 325,
+    msrp: 249,
+    streetRange: '$310 – $340',
+    image: 'images/gpu-performance.jpg',
+    scores: { overall: 76, performance: 54, efficiency: 91, value: 98, features: 84 },
+    benchmarks: { gaming4k: 45, rayTracing: 48, aiCompute: 233 },
+    specs: {
+      architecture: 'Battlemage (Xe2-HPG)',
+      vram: 12,
+      memoryType: 'GDDR6',
+      memoryBus: 192,
+      boostClock: 2670,
+      cores: 2560,
+      tdp: 190,
+      pcie: 'PCIe 4.0 x8',
+      price: 325
+    },
+    highlights: [
+      'Unbeatable budget value with 12GB VRAM at $249',
+      'XeSS 2 Frame Generation & dual AV1 media engines',
+      'Crushes 1080p & entry-level 1440p gaming'
+    ]
+  },
+
+  // ===================== CPUs (10) =====================
+  {
+    id: 'ryzen-9-9950x3d',
+    name: 'Ryzen 9 9950X3D',
+    brand: 'AMD',
+    category: 'cpu',
+    tier: 'Flagship',
+    year: 2025,
+    price: 624,
+    msrp: 699,
+    streetRange: '$599 – $649',
+    image: 'images/cpu-amd.jpg',
+    scores: { overall: 98, performance: 100, efficiency: 88, value: 82, features: 96 },
+    benchmarks: { singleCore: 96, multiCore: 100, gaming: 99 },
+    specs: {
+      socket: 'AM5',
+      cores: 16,
+      threads: 32,
+      baseClock: 4.3,
+      boostClock: 5.7,
+      l3Cache: 128,
+      tdp: 170,
+      process: 'TSMC 4nm',
+      price: 624
+    },
+    highlights: [
+      '2nd-Gen 3D V-Cache with 128MB L3 cache',
+      'No-compromise king of both gaming and workstation loads',
+      'Unlocked overclocking on long-lived AM5 platform'
+    ]
+  },
+  {
+    id: 'ryzen-7-9800x3d',
+    name: 'Ryzen 7 9800X3D',
+    brand: 'AMD',
+    category: 'cpu',
+    tier: 'Enthusiast',
+    year: 2024,
+    price: 460,
+    msrp: 479,
+    streetRange: '$440 – $479',
+    image: 'images/cpu-amd.jpg',
+    scores: { overall: 94, performance: 91, efficiency: 96, value: 94, features: 92 },
+    benchmarks: { singleCore: 92, multiCore: 74, gaming: 100 },
+    specs: {
+      socket: 'AM5',
+      cores: 8,
+      threads: 16,
+      baseClock: 4.7,
+      boostClock: 5.2,
+      l3Cache: 96,
+      tdp: 120,
+      process: 'TSMC 4nm',
+      price: 460
+    },
+    highlights: [
+      'Undisputed #1 pure gaming processor with 96MB L3 cache',
+      'Cool and sip-efficient 120W TDP envelope',
+      'Inverted V-Cache layout allows full PBO tuning'
+    ]
+  },
+  {
+    id: 'ryzen-9-9950x',
+    name: 'Ryzen 9 9950X',
+    brand: 'AMD',
+    category: 'cpu',
+    tier: 'Flagship',
+    year: 2024,
+    price: 535,
+    msrp: 649,
+    streetRange: '$520 – $550',
+    image: 'images/cpu-amd.jpg',
+    scores: { overall: 92, performance: 94, efficiency: 86, value: 84, features: 94 },
+    benchmarks: { singleCore: 97, multiCore: 99, gaming: 86 },
+    specs: {
+      socket: 'AM5',
+      cores: 16,
+      threads: 32,
+      baseClock: 4.3,
+      boostClock: 5.7,
+      l3Cache: 64,
+      tdp: 170,
+      process: 'TSMC 4nm',
+      price: 535
+    },
+    highlights: [
+      'Full-fat Zen 5 AVX-512 pipeline for heavy compute',
+      'Blazing 16-core rendering & code compilation speeds',
+      'PCIe 5.0 lanes for next-gen GPUs & NVMe arrays'
+    ]
+  },
+  {
+    id: 'ryzen-7-9700x',
+    name: 'Ryzen 7 9700X',
+    brand: 'AMD',
+    category: 'cpu',
+    tier: 'Performance',
+    year: 2024,
+    price: 303,
+    msrp: 329,
+    streetRange: '$290 – $315',
+    image: 'images/cpu-amd.jpg',
+    scores: { overall: 86, performance: 82, efficiency: 98, value: 93, features: 90 },
+    benchmarks: { singleCore: 95, multiCore: 72, gaming: 87 },
+    specs: {
+      socket: 'AM5',
+      cores: 8,
+      threads: 16,
+      baseClock: 3.8,
+      boostClock: 5.5,
+      l3Cache: 32,
+      tdp: 65,
+      process: 'TSMC 4nm',
+      price: 303
+    },
+    highlights: [
+      'Incredible 65W TDP efficiency — runs ice cool on air',
+      '5.5 GHz single-core punch for responsive productivity',
+      'Great AM5 upgrade path with optional 105W PBO mode'
+    ]
+  },
+  {
+    id: 'ryzen-5-9600x',
+    name: 'Ryzen 5 9600X',
+    brand: 'AMD',
+    category: 'cpu',
+    tier: 'Budget',
+    year: 2024,
+    price: 223,
+    msrp: 249,
+    streetRange: '$210 – $235',
+    image: 'images/cpu-amd.jpg',
+    scores: { overall: 82, performance: 74, efficiency: 99, value: 96, features: 88 },
+    benchmarks: { singleCore: 93, multiCore: 58, gaming: 84 },
+    specs: {
+      socket: 'AM5',
+      cores: 6,
+      threads: 12,
+      baseClock: 3.9,
+      boostClock: 5.4,
+      l3Cache: 32,
+      tdp: 65,
+      process: 'TSMC 4nm',
+      price: 223
+    },
+    highlights: [
+      'Best value Zen 5 entry point into the AM5 ecosystem',
+      '65W TDP pairs effortlessly with affordable air coolers',
+      'Strong 1080p/1440p gaming frame pacing'
+    ]
+  },
+  {
+    id: 'core-ultra-9-285k',
+    name: 'Core Ultra 9 285K',
+    brand: 'Intel',
+    category: 'cpu',
+    tier: 'Flagship',
+    year: 2024,
+    price: 595,
+    msrp: 589,
+    streetRange: '$580 – $610',
+    image: 'images/cpu-intel.jpg',
+    scores: { overall: 90, performance: 93, efficiency: 91, value: 85, features: 95 },
+    benchmarks: { singleCore: 98, multiCore: 96, gaming: 83 },
+    specs: {
+      socket: 'LGA 1851',
+      cores: 24,
+      threads: 24,
+      baseClock: 3.7,
+      boostClock: 5.7,
+      l3Cache: 36,
+      tdp: 125,
+      process: 'TSMC 3nm',
+      price: 595
+    },
+    highlights: [
+      '24-core (8P + 16E) Arrow Lake architecture on 3nm',
+      'Built-in NPU + Thunderbolt 4 & CUDIMM DDR5 support',
+      'Dramatically improved thermals & efficiency over 14th Gen'
+    ]
+  },
+  {
+    id: 'core-ultra-7-265k',
+    name: 'Core Ultra 7 265K',
+    brand: 'Intel',
+    category: 'cpu',
+    tier: 'Enthusiast',
+    year: 2024,
+    price: 358,
+    msrp: 394,
+    streetRange: '$340 – $375',
+    image: 'images/cpu-intel.jpg',
+    scores: { overall: 87, performance: 87, efficiency: 92, value: 91, features: 94 },
+    benchmarks: { singleCore: 95, multiCore: 88, gaming: 81 },
+    specs: {
+      socket: 'LGA 1851',
+      cores: 20,
+      threads: 20,
+      baseClock: 3.9,
+      boostClock: 5.5,
+      l3Cache: 30,
+      tdp: 125,
+      process: 'TSMC 3nm',
+      price: 358
+    },
+    highlights: [
+      '20 cores (8P + 12E) deliver workstation muscle under $400',
+      'Cooler & quieter than 14700K with modern 3nm silicon',
+      'Integrated Quick Sync & dedicated AI NPU'
+    ]
+  },
+  {
+    id: 'core-i9-14900k',
+    name: 'Core i9-14900K',
+    brand: 'Intel',
+    category: 'cpu',
+    tier: 'Flagship',
+    year: 2023,
+    price: 450,
+    msrp: 549,
+    streetRange: '$430 – $470',
+    image: 'images/cpu-intel.jpg',
+    scores: { overall: 87, performance: 91, efficiency: 68, value: 83, features: 88 },
+    benchmarks: { singleCore: 95, multiCore: 92, gaming: 89 },
+    specs: {
+      socket: 'LGA 1700',
+      cores: 24,
+      threads: 32,
+      baseClock: 3.2,
+      boostClock: 6.0,
+      l3Cache: 36,
+      tdp: 125,
+      process: 'Intel 7 (10nm)',
+      price: 450
+    },
+    highlights: [
+      '6.0 GHz stock Thermal Velocity Boost clock',
+      '32 threads handle heavy multitasking & video editing',
+      'Broad LGA 1700 motherboard compatibility'
+    ]
+  },
+  {
+    id: 'core-i7-14700k',
+    name: 'Core i7-14700K',
+    brand: 'Intel',
+    category: 'cpu',
+    tier: 'Performance',
+    year: 2023,
+    price: 335,
+    msrp: 389,
+    streetRange: '$320 – $350',
+    image: 'images/cpu-intel.jpg',
+    scores: { overall: 85, performance: 85, efficiency: 75, value: 92, features: 86 },
+    benchmarks: { singleCore: 90, multiCore: 84, gaming: 86 },
+    specs: {
+      socket: 'LGA 1700',
+      cores: 20,
+      threads: 28,
+      baseClock: 3.4,
+      boostClock: 5.6,
+      l3Cache: 33,
+      tdp: 125,
+      process: 'Intel 7 (10nm)',
+      price: 335
+    },
+    highlights: [
+      '20-core (8P + 12E) sweet spot for creators on a budget',
+      'Strong multi-threaded value under $400',
+      'Quick Sync hardware acceleration for H.264/HEVC'
+    ]
+  },
+  {
+    id: 'core-i5-14600k',
+    name: 'Core i5-14600K',
+    brand: 'Intel',
+    category: 'cpu',
+    tier: 'Budget',
+    year: 2023,
+    price: 228,
+    msrp: 259,
+    streetRange: '$215 – $240',
+    image: 'images/cpu-intel.jpg',
+    scores: { overall: 83, performance: 78, efficiency: 84, value: 96, features: 84 },
+    benchmarks: { singleCore: 88, multiCore: 71, gaming: 85 },
+    specs: {
+      socket: 'LGA 1700',
+      cores: 14,
+      threads: 20,
+      baseClock: 3.5,
+      boostClock: 5.3,
+      l3Cache: 24,
+      tdp: 125,
+      process: 'Intel 7 (10nm)',
+      price: 228
+    },
+    highlights: [
+      '14-core (6P + 8E) powerhouse for mid-range builds',
+      'Excellent gaming & creator balance at $259',
+      'Easy overclocking headroom on Z790 boards'
+    ]
+  },
+
+  // ===================== RAM (10) =====================
+  {
+    id: 'gskill-trident-z5-royal-64',
+    name: 'Trident Z5 Royal 64GB DDR5-6400',
+    brand: 'G.Skill',
+    category: 'ram',
+    tier: 'Flagship',
+    year: 2024,
+    price: 1225,
+    msrp: 249,
+    streetRange: '$1,100 – $1,350',
+    image: 'images/ram-rgb.jpg',
+    scores: { overall: 95, performance: 94, efficiency: 90, value: 86, features: 95 },
+    benchmarks: { bandwidth: 102, latencyScore: 95, gamingImpact: 94 },
+    specs: {
+      generation: 'DDR5',
+      capacity: 64,
+      modules: '2 x 32GB',
+      speed: 6400,
+      casLatency: 32,
+      voltage: 1.4,
+      profile: 'XMP 3.0',
+      price: 1225
+    },
+    highlights: [
+      'Crystalline light bar & CNC-cut mirrored aluminum heatspreader',
+      '64GB dual-rank capacity with tight CL32 timings',
+      'Hand-screened Hynix A-die ICs for rock-solid stability'
+    ]
+  },
+  {
+    id: 'corsair-dominator-titanium-32',
+    name: 'Dominator Titanium 32GB DDR5-7200',
+    brand: 'Corsair',
+    category: 'ram',
+    tier: 'Enthusiast',
+    year: 2024,
+    price: 685,
+    msrp: 179,
+    streetRange: '$650 – $720',
+    image: 'images/ram-rgb.jpg',
+    scores: { overall: 92, performance: 95, efficiency: 88, value: 84, features: 96 },
+    benchmarks: { bandwidth: 112, latencyScore: 92, gamingImpact: 95 },
+    specs: {
+      generation: 'DDR5',
+      capacity: 32,
+      modules: '2 x 16GB',
+      speed: 7200,
+      casLatency: 34,
+      voltage: 1.45,
+      profile: 'XMP 3.0',
+      price: 685
+    },
+    highlights: [
+      'Swappable top bars & DHX PCB cooling design',
+      '7200 MT/s high-frequency bandwidth for Intel builds',
+      '11 individually addressable Capellix LEDs per stick'
+    ]
+  },
+  {
+    id: 'gskill-trident-z5-neo-32',
+    name: 'Trident Z5 Neo 32GB DDR5-6000',
+    brand: 'G.Skill',
+    category: 'ram',
+    tier: 'Performance',
+    year: 2024,
+    price: 550,
+    msrp: 119,
+    streetRange: '$520 – $580',
+    image: 'images/ram-rgb.jpg',
+    scores: { overall: 93, performance: 90, efficiency: 96, value: 98, features: 89 },
+    benchmarks: { bandwidth: 94, latencyScore: 98, gamingImpact: 96 },
+    specs: {
+      generation: 'DDR5',
+      capacity: 32,
+      modules: '2 x 16GB',
+      speed: 6000,
+      casLatency: 30,
+      voltage: 1.35,
+      profile: 'AMD EXPO',
+      price: 550
+    },
+    highlights: [
+      'Golden 6000 MT/s CL30 sweet spot for AM5 1:1 ratio',
+      'Low 1.35V operating voltage keeps DIMMs cool',
+      'Unbeatable gaming value at $119'
+    ]
+  },
+  {
+    id: 'kingston-fury-renegade-48',
+    name: 'Fury Renegade 48GB DDR5-8000',
+    brand: 'Kingston',
+    category: 'ram',
+    tier: 'Flagship',
+    year: 2025,
+    price: 975,
+    msrp: 269,
+    streetRange: '$900 – $1,050',
+    image: 'images/ram-rgb.jpg',
+    scores: { overall: 94, performance: 99, efficiency: 84, value: 80, features: 94 },
+    benchmarks: { bandwidth: 124, latencyScore: 90, gamingImpact: 97 },
+    specs: {
+      generation: 'DDR5',
+      capacity: 48,
+      modules: '2 x 24GB',
+      speed: 8000,
+      casLatency: 38,
+      voltage: 1.45,
+      profile: 'XMP 3.0',
+      price: 975
+    },
+    highlights: [
+      'Blistering 8000 MT/s non-binary 48GB kit',
+      'Ideal for Z890 & high-frequency memory overclocking',
+      'On-die ECC & programmable PMIC power management'
+    ]
+  },
+  {
+    id: 'corsair-vengeance-rgb-64',
+    name: 'Vengeance RGB 64GB DDR5-6000',
+    brand: 'Corsair',
+    category: 'ram',
+    tier: 'Enthusiast',
+    year: 2024,
+    price: 1050,
+    msrp: 214,
+    streetRange: '$950 – $1,150',
+    image: 'images/ram-rgb.jpg',
+    scores: { overall: 92, performance: 91, efficiency: 94, value: 93, features: 92 },
+    benchmarks: { bandwidth: 96, latencyScore: 96, gamingImpact: 95 },
+    specs: {
+      generation: 'DDR5',
+      capacity: 64,
+      modules: '2 x 32GB',
+      speed: 6000,
+      casLatency: 30,
+      voltage: 1.4,
+      profile: 'AMD EXPO / XMP',
+      price: 1050
+    },
+    highlights: [
+      '64GB capacity with ultra-tight CL30 timings',
+      'Dual EXPO & XMP profile compatibility',
+      '10-zone dynamic iCUE panoramic RGB lighting'
+    ]
+  },
+  {
+    id: 'teamgroup-tforce-delta-32',
+    name: 'T-Force Delta RGB 32GB DDR5-6400',
+    brand: 'TeamGroup',
+    category: 'ram',
+    tier: 'Performance',
+    year: 2024,
+    price: 515,
+    msrp: 109,
+    streetRange: '$490 – $540',
+    image: 'images/ram-rgb.jpg',
+    scores: { overall: 89, performance: 91, efficiency: 93, value: 97, features: 88 },
+    benchmarks: { bandwidth: 101, latencyScore: 93, gamingImpact: 94 },
+    specs: {
+      generation: 'DDR5',
+      capacity: 32,
+      modules: '2 x 16GB',
+      speed: 6400,
+      casLatency: 32,
+      voltage: 1.35,
+      profile: 'XMP 3.0',
+      price: 515
+    },
+    highlights: [
+      '120-degree ultra-wide geometric RGB diffuser',
+      '6400 MT/s CL32 at an aggressive $109 price',
+      'Reinforced PMIC thermal silicone pad'
+    ]
+  },
+  {
+    id: 'gskill-flare-x5-32',
+    name: 'Flare X5 32GB DDR5-6000 CL28',
+    brand: 'G.Skill',
+    category: 'ram',
+    tier: 'Enthusiast',
+    year: 2025,
+    price: 535,
+    msrp: 134,
+    streetRange: '$510 – $560',
+    image: 'images/ram-stealth.jpg',
+    scores: { overall: 94, performance: 93, efficiency: 95, value: 94, features: 87 },
+    benchmarks: { bandwidth: 96, latencyScore: 100, gamingImpact: 98 },
+    specs: {
+      generation: 'DDR5',
+      capacity: 32,
+      modules: '2 x 16GB',
+      speed: 6000,
+      casLatency: 28,
+      voltage: 1.4,
+      profile: 'AMD EXPO',
+      price: 535
+    },
+    highlights: [
+      'Ultra-low CL28 latency maximizes 1% low gaming FPS',
+      'Low-profile 33mm matte black clearance for giant air coolers',
+      'Purpose-tuned for Ryzen 9000X3D processors'
+    ]
+  },
+  {
+    id: 'crucial-pro-oc-32',
+    name: 'Crucial Pro OC 32GB DDR5-6000',
+    brand: 'Crucial',
+    category: 'ram',
+    tier: 'Budget',
+    year: 2024,
+    price: 480,
+    msrp: 89,
+    streetRange: '$460 – $500',
+    image: 'images/ram-stealth.jpg',
+    scores: { overall: 86, performance: 84, efficiency: 97, value: 99, features: 82 },
+    benchmarks: { bandwidth: 91, latencyScore: 87, gamingImpact: 90 },
+    specs: {
+      generation: 'DDR5',
+      capacity: 32,
+      modules: '2 x 16GB',
+      speed: 6000,
+      casLatency: 36,
+      voltage: 1.35,
+      profile: 'EXPO / XMP 3.0',
+      price: 480
+    },
+    highlights: [
+      'Origami-inspired stealth aluminum heatspreader',
+      'Reliable Micron DDR5 dies at a budget-friendly $89',
+      'Plug-and-play dual Intel XMP & AMD EXPO support'
+    ]
+  },
+  {
+    id: 'corsair-dominator-96',
+    name: 'Dominator Titanium 96GB DDR5-6600',
+    brand: 'Corsair',
+    category: 'ram',
+    tier: 'Flagship',
+    year: 2024,
+    price: 2125,
+    msrp: 389,
+    streetRange: '$2,000 – $2,250',
+    image: 'images/ram-rgb.jpg',
+    scores: { overall: 96, performance: 96, efficiency: 88, value: 78, features: 98 },
+    benchmarks: { bandwidth: 106, latencyScore: 94, gamingImpact: 95 },
+    specs: {
+      generation: 'DDR5',
+      capacity: 96,
+      modules: '2 x 48GB',
+      speed: 6600,
+      casLatency: 32,
+      voltage: 1.4,
+      profile: 'XMP 3.0',
+      price: 2125
+    },
+    highlights: [
+      'Massive 96GB across just 2 DIMMs for AI & 8K video',
+      'Tight CL32 timings at 6600 MT/s without 4-stick instability',
+      'Premium forged aluminum cooling fins'
+    ]
+  },
+  {
+    id: 'kingston-fury-beast-64',
+    name: 'Fury Beast 64GB DDR5-5600',
+    brand: 'Kingston',
+    category: 'ram',
+    tier: 'Budget',
+    year: 2024,
+    price: 975,
+    msrp: 164,
+    streetRange: '$900 – $1,050',
+    image: 'images/ram-stealth.jpg',
+    scores: { overall: 84, performance: 81, efficiency: 98, value: 94, features: 84 },
+    benchmarks: { bandwidth: 85, latencyScore: 82, gamingImpact: 86 },
+    specs: {
+      generation: 'DDR5',
+      capacity: 64,
+      modules: '2 x 32GB',
+      speed: 5600,
+      casLatency: 36,
+      voltage: 1.25,
+      profile: 'EXPO / XMP 3.0',
+      price: 975
+    },
+    highlights: [
+      'Ultra-low 1.25V power draw for silent workstations',
+      'Affordable 64GB kit for VMs, Docker & editing',
+      'Low-profile stealth design fits any mini-ITX rig'
+    ]
+  },
+
+  // ===================== STORAGE (10) =====================
+  {
+    id: 'samsung-9100-pro-2tb',
+    name: 'Samsung 9100 PRO 2TB',
+    brand: 'Samsung',
+    category: 'storage',
+    tier: 'Flagship',
+    year: 2025,
+    price: 393,
+    msrp: 299,
+    streetRange: '$375 – $410',
+    image: 'images/storage-gen5.jpg',
+    scores: { overall: 98, performance: 100, efficiency: 91, value: 82, features: 96 },
+    benchmarks: { seqRead: 14700, seqWrite: 13400, randomIops: 2200 },
+    specs: {
+      interface: 'PCIe 5.0 x4',
+      capacity: 2,
+      seqRead: 14700,
+      seqWrite: 13400,
+      tbw: 1200,
+      dramCache: '2GB LPDDR4X',
+      formFactor: 'M.2 2280',
+      price: 393
+    },
+    highlights: [
+      'Near-theoretical PCIe 5.0 saturation at 14,700 MB/s',
+      '5nm Presto controller runs 49% more efficiently than Gen5 peers',
+      '2.2M IOPS random performance for AI & DirectStorage'
+    ]
+  },
+  {
+    id: 'crucial-t705-2tb',
+    name: 'Crucial T705 2TB',
+    brand: 'Crucial',
+    category: 'storage',
+    tier: 'Flagship',
+    year: 2024,
+    price: 390,
+    msrp: 269,
+    streetRange: '$380 – $400',
+    image: 'images/storage-gen5.jpg',
+    scores: { overall: 94, performance: 97, efficiency: 80, value: 85, features: 92 },
+    benchmarks: { seqRead: 14500, seqWrite: 12700, randomIops: 1550 },
+    specs: {
+      interface: 'PCIe 5.0 x4',
+      capacity: 2,
+      seqRead: 14500,
+      seqWrite: 12700,
+      tbw: 1200,
+      dramCache: '2GB LPDDR4',
+      formFactor: 'M.2 2280',
+      price: 390
+    },
+    highlights: [
+      '232-layer Micron TLC NAND with 14.5 GB/s peak read',
+      'Premium aluminum/copper heatsink option available',
+      'DirectStorage optimized for instant level streaming'
+    ]
+  },
+  {
+    id: 'corsair-mp700-pro-2tb',
+    name: 'MP700 PRO SE 2TB',
+    brand: 'Corsair',
+    category: 'storage',
+    tier: 'Flagship',
+    year: 2024,
+    price: 370,
+    msrp: 279,
+    streetRange: '$350 – $390',
+    image: 'images/storage-gen5.jpg',
+    scores: { overall: 93, performance: 96, efficiency: 79, value: 83, features: 91 },
+    benchmarks: { seqRead: 14000, seqWrite: 12000, randomIops: 1700 },
+    specs: {
+      interface: 'PCIe 5.0 x4',
+      capacity: 2,
+      seqRead: 14000,
+      seqWrite: 12000,
+      tbw: 1400,
+      dramCache: '4GB LPDDR4',
+      formFactor: 'M.2 2280',
+      price: 370
+    },
+    highlights: [
+      '14,000 MB/s sequential read with 1,400 TBW endurance',
+      '4GB generous DRAM cache for sustained heavy writes',
+      'Available in air-cooled or Hydro X waterblock versions'
+    ]
+  },
+  {
+    id: 'sabrent-rocket-5-2tb',
+    name: 'Rocket 5 2TB PCIe 5.0',
+    brand: 'Sabrent',
+    category: 'storage',
+    tier: 'Flagship',
+    year: 2024,
+    price: 380,
+    msrp: 289,
+    streetRange: '$360 – $400',
+    image: 'images/storage-gen5.jpg',
+    scores: { overall: 93, performance: 96, efficiency: 81, value: 82, features: 92 },
+    benchmarks: { seqRead: 14000, seqWrite: 12000, randomIops: 1400 },
+    specs: {
+      interface: 'PCIe 5.0 x4',
+      capacity: 2,
+      seqRead: 14000,
+      seqWrite: 12000,
+      tbw: 1400,
+      dramCache: '2GB LPDDR4',
+      formFactor: 'M.2 2280',
+      price: 380
+    },
+    highlights: [
+      'Phison E26 Max14um controller tuned for low thermal throttling',
+      '1,400 TBW creator-grade endurance rating',
+      'Bundled Acronis cloning software included'
+    ]
+  },
+  {
+    id: 'samsung-990-pro-2tb',
+    name: 'Samsung 990 PRO 2TB',
+    brand: 'Samsung',
+    category: 'storage',
+    tier: 'Enthusiast',
+    year: 2023,
+    price: 225,
+    msrp: 169,
+    streetRange: '$210 – $240',
+    image: 'images/storage-gen4.jpg',
+    scores: { overall: 92, performance: 84, efficiency: 97, value: 95, features: 93 },
+    benchmarks: { seqRead: 7450, seqWrite: 6900, randomIops: 1400 },
+    specs: {
+      interface: 'PCIe 4.0 x4',
+      capacity: 2,
+      seqRead: 7450,
+      seqWrite: 6900,
+      tbw: 1200,
+      dramCache: '2GB LPDDR4',
+      formFactor: 'M.2 2280',
+      price: 225
+    },
+    highlights: [
+      'Gold-standard PCIe 4.0 reliability & thermals',
+      'Superb random 4K speeds keep OS & apps snappy',
+      'Nickel-coated Pascal controller needs minimal cooling'
+    ]
+  },
+  {
+    id: 'wd-black-sn850x-2tb',
+    name: 'WD_BLACK SN850X 2TB',
+    brand: 'Western Digital',
+    category: 'storage',
+    tier: 'Performance',
+    year: 2023,
+    price: 205,
+    msrp: 149,
+    streetRange: '$190 – $220',
+    image: 'images/storage-gen4.jpg',
+    scores: { overall: 90, performance: 82, efficiency: 94, value: 98, features: 89 },
+    benchmarks: { seqRead: 7300, seqWrite: 6600, randomIops: 1200 },
+    specs: {
+      interface: 'PCIe 4.0 x4',
+      capacity: 2,
+      seqRead: 7300,
+      seqWrite: 6600,
+      tbw: 1200,
+      dramCache: '2GB DDR4',
+      formFactor: 'M.2 2280',
+      price: 205
+    },
+    highlights: [
+      'Game Mode 2.0 predictive loading & overhead balancing',
+      'Sustained write cache holds strong under huge transfers',
+      'Top value 2TB flagship Gen4 drive at $149'
+    ]
+  },
+  {
+    id: 'skhynix-p41-2tb',
+    name: 'Platinum P41 2TB',
+    brand: 'SK hynix',
+    category: 'storage',
+    tier: 'Enthusiast',
+    year: 2023,
+    price: 210,
+    msrp: 159,
+    streetRange: '$195 – $225',
+    image: 'images/storage-gen4.jpg',
+    scores: { overall: 91, performance: 83, efficiency: 98, value: 94, features: 90 },
+    benchmarks: { seqRead: 7000, seqWrite: 6500, randomIops: 1400 },
+    specs: {
+      interface: 'PCIe 4.0 x4',
+      capacity: 2,
+      seqRead: 7000,
+      seqWrite: 6500,
+      tbw: 1200,
+      dramCache: '2GB LPDDR4',
+      formFactor: 'M.2 2280',
+      price: 210
+    },
+    highlights: [
+      'In-house Aries controller & 176-layer NAND synergy',
+      'Class-leading power efficiency for laptops & desktops',
+      'Snappy 1.4M IOPS random read responsiveness'
+    ]
+  },
+  {
+    id: 'solidigm-p44-pro-2tb',
+    name: 'P44 Pro 2TB',
+    brand: 'Solidigm',
+    category: 'storage',
+    tier: 'Enthusiast',
+    year: 2023,
+    price: 215,
+    msrp: 164,
+    streetRange: '$200 – $230',
+    image: 'images/storage-gen4.jpg',
+    scores: { overall: 90, performance: 83, efficiency: 96, value: 92, features: 91 },
+    benchmarks: { seqRead: 7000, seqWrite: 6500, randomIops: 1400 },
+    specs: {
+      interface: 'PCIe 4.0 x4',
+      capacity: 2,
+      seqRead: 7000,
+      seqWrite: 6500,
+      tbw: 1200,
+      dramCache: '2GB LPDDR4',
+      formFactor: 'M.2 2280',
+      price: 215
+    },
+    highlights: [
+      'Solidigm Synergy driver accelerates real-world game loads',
+      'Cool single-sided M.2 layout fits tight builds',
+      'Enterprise-derived firmware consistency'
+    ]
+  },
+  {
+    id: 'kingston-fury-renegade-4tb',
+    name: 'Fury Renegade 4TB',
+    brand: 'Kingston',
+    category: 'storage',
+    tier: 'Enthusiast',
+    year: 2023,
+    price: 415,
+    msrp: 299,
+    streetRange: '$390 – $440',
+    image: 'images/storage-gen4.jpg',
+    scores: { overall: 93, performance: 85, efficiency: 91, value: 92, features: 92 },
+    benchmarks: { seqRead: 7300, seqWrite: 7000, randomIops: 1000 },
+    specs: {
+      interface: 'PCIe 4.0 x4',
+      capacity: 4,
+      seqRead: 7300,
+      seqWrite: 7000,
+      tbw: 4000,
+      dramCache: '4GB DDR4',
+      formFactor: 'M.2 2280',
+      price: 415
+    },
+    highlights: [
+      'Massive 4TB storage & whopping 4,000 TBW endurance',
+      'Graphene aluminum heat spreader keeps temps controlled',
+      'Ideal single-drive library for AAA games & 4K footage'
+    ]
+  },
+  {
+    id: 'crucial-p3-plus-2tb',
+    name: 'Crucial P3 Plus 2TB',
+    brand: 'Crucial',
+    category: 'storage',
+    tier: 'Budget',
+    year: 2023,
+    price: 155,
+    msrp: 112,
+    streetRange: '$145 – $165',
+    image: 'images/storage-gen4.jpg',
+    scores: { overall: 82, performance: 68, efficiency: 95, value: 97, features: 80 },
+    benchmarks: { seqRead: 5000, seqWrite: 4200, randomIops: 680 },
+    specs: {
+      interface: 'PCIe 4.0 x4',
+      capacity: 2,
+      seqRead: 5000,
+      seqWrite: 4200,
+      tbw: 440,
+      dramCache: 'HMB (DRAM-less)',
+      formFactor: 'M.2 2280',
+      price: 155
+    },
+    highlights: [
+      'Affordable 2TB Gen4 NVMe for budget & secondary game drives',
+      '5,000 MB/s read speeds outperform any SATA/Gen3 SSD',
+      'Very low power draw and cool single-sided PCB'
+    ]
+  },
+
+  // ===================== MOTHERBOARDS (10) =====================
+  {
+    id: 'asus-rog-x870e-hero',
+    name: 'ROG Crosshair X870E Hero',
+    brand: 'ASUS',
+    category: 'motherboard',
+    tier: 'Flagship',
+    year: 2024,
+    price: 674,
+    msrp: 699,
+    streetRange: '$649 – $699',
+    image: 'images/mobo-flagship.jpg',
+    scores: { overall: 96, performance: 97, efficiency: 92, value: 78, features: 99 },
+    benchmarks: { vrmScore: 98, connectivity: 99, ocHeadroom: 97 },
+    specs: {
+      socket: 'AM5',
+      chipset: 'X870E',
+      formFactor: 'ATX',
+      vrmPhases: 22,
+      m2Slots: 5,
+      maxRamSpeed: 8600,
+      networking: '5GbE + 2.5GbE + Wi-Fi 7',
+      price: 674
+    },
+    highlights: [
+      '18+2+2 teamed 110A power stages for effortless 9950X3D OC',
+      'Dual USB4 40Gbps, 5x M.2 slots, and NitroPath DRAM',
+      'Polymorpho Lighting II & tool-less Q-Release Slim'
+    ]
+  },
+  {
+    id: 'msi-meg-z890-godlike',
+    name: 'MEG Z890 GODLIKE',
+    brand: 'MSI',
+    category: 'motherboard',
+    tier: 'Flagship',
+    year: 2024,
+    price: 1078,
+    msrp: 1199,
+    streetRange: '$1,055 – $1,100',
+    image: 'images/mobo-flagship.jpg',
+    scores: { overall: 97, performance: 100, efficiency: 90, value: 65, features: 100 },
+    benchmarks: { vrmScore: 100, connectivity: 100, ocHeadroom: 100 },
+    specs: {
+      socket: 'LGA 1851',
+      chipset: 'Z890',
+      formFactor: 'E-ATX',
+      vrmPhases: 30,
+      m2Slots: 8,
+      maxRamSpeed: 9200,
+      networking: '10GbE + 5GbE + Wi-Fi 7',
+      price: 1078
+    },
+    highlights: [
+      'Monstrous 26+2+1+1 110A VRM & 3.99" Dynamic Dashboard LCD',
+      'Up to 8 M.2 slots via M.2 XPANDER-Z Slider Gen5 card',
+      '10GbE Marvell LAN + Dual Thunderbolt 4 ports'
+    ]
+  },
+  {
+    id: 'gigabyte-x870-aorus-elite',
+    name: 'X870 AORUS Elite WIFI7',
+    brand: 'Gigabyte',
+    category: 'motherboard',
+    tier: 'Performance',
+    year: 2024,
+    price: 274,
+    msrp: 289,
+    streetRange: '$259 – $289',
+    image: 'images/mobo-performance.jpg',
+    scores: { overall: 91, performance: 88, efficiency: 94, value: 97, features: 91 },
+    benchmarks: { vrmScore: 91, connectivity: 90, ocHeadroom: 88 },
+    specs: {
+      socket: 'AM5',
+      chipset: 'X870',
+      formFactor: 'ATX',
+      vrmPhases: 20,
+      m2Slots: 4,
+      maxRamSpeed: 8000,
+      networking: '2.5GbE + Wi-Fi 7',
+      price: 274
+    },
+    highlights: [
+      'Flagship-grade 16+2+2 VRM at a mid-range $289 price',
+      'Wi-Fi 7 directional antenna & dual USB4 Type-C',
+      'EZ-Latch Plus makes GPU & M.2 swaps screwless'
+    ]
+  },
+  {
+    id: 'asrock-x870e-taichi',
+    name: 'X870E Taichi',
+    brand: 'ASRock',
+    category: 'motherboard',
+    tier: 'Flagship',
+    year: 2024,
+    price: 439,
+    msrp: 449,
+    streetRange: '$429 – $449',
+    image: 'images/mobo-flagship.jpg',
+    scores: { overall: 95, performance: 96, efficiency: 93, value: 91, features: 95 },
+    benchmarks: { vrmScore: 99, connectivity: 95, ocHeadroom: 96 },
+    specs: {
+      socket: 'AM5',
+      chipset: 'X870E',
+      formFactor: 'E-ATX',
+      vrmPhases: 27,
+      m2Slots: 4,
+      maxRamSpeed: 8200,
+      networking: '5GbE + Wi-Fi 7',
+      price: 439
+    },
+    highlights: [
+      '24+2+1 110A SPS VRM rivals $700+ halo boards',
+      'Zero PCIe lane sharing between primary GPU and M.2 slots',
+      'ESS Sabre DAC audiophile sound + 5GbE LAN'
+    ]
+  },
+  {
+    id: 'msi-mpg-x870e-carbon',
+    name: 'MPG X870E Carbon WiFi',
+    brand: 'MSI',
+    category: 'motherboard',
+    tier: 'Enthusiast',
+    year: 2024,
+    price: 484,
+    msrp: 499,
+    streetRange: '$469 – $499',
+    image: 'images/mobo-flagship.jpg',
+    scores: { overall: 94, performance: 94, efficiency: 92, value: 87, features: 96 },
+    benchmarks: { vrmScore: 95, connectivity: 97, ocHeadroom: 94 },
+    specs: {
+      socket: 'AM5',
+      chipset: 'X870E',
+      formFactor: 'ATX',
+      vrmPhases: 21,
+      m2Slots: 4,
+      maxRamSpeed: 8400,
+      networking: '5GbE + 2.5GbE + Wi-Fi 7',
+      price: 484
+    },
+    highlights: [
+      'Dual LAN (5G + 2.5G) & 13 rear USB ports including USB4',
+      'Supplemental 8-pin PCIe power header for RTX 5090 builds',
+      'Tool-free EZ M.2 Shield Frozr II magnetic heatsinks'
+    ]
+  },
+  {
+    id: 'asus-rog-z890-hero',
+    name: 'ROG Maximus Z890 Hero',
+    brand: 'ASUS',
+    category: 'motherboard',
+    tier: 'Flagship',
+    year: 2024,
+    price: 654,
+    msrp: 699,
+    streetRange: '$629 – $679',
+    image: 'images/mobo-flagship.jpg',
+    scores: { overall: 95, performance: 97, efficiency: 91, value: 78, features: 98 },
+    benchmarks: { vrmScore: 98, connectivity: 98, ocHeadroom: 98 },
+    specs: {
+      socket: 'LGA 1851',
+      chipset: 'Z890',
+      formFactor: 'ATX',
+      vrmPhases: 25,
+      m2Slots: 6,
+      maxRamSpeed: 9200,
+      networking: '5GbE + 2.5GbE + Wi-Fi 7',
+      price: 654
+    },
+    highlights: [
+      '6 M.2 slots (3x PCIe 5.0) + Dual Thunderbolt 4',
+      'CUDIMM DDR5 support up to 9200+ MT/s',
+      'AI Overclocking & NPU Boost for Core Ultra 200S'
+    ]
+  },
+  {
+    id: 'gigabyte-z890-aorus-master',
+    name: 'Z890 AORUS Master',
+    brand: 'Gigabyte',
+    category: 'motherboard',
+    tier: 'Enthusiast',
+    year: 2024,
+    price: 524,
+    msrp: 549,
+    streetRange: '$499 – $549',
+    image: 'images/mobo-flagship.jpg',
+    scores: { overall: 93, performance: 95, efficiency: 91, value: 84, features: 96 },
+    benchmarks: { vrmScore: 96, connectivity: 96, ocHeadroom: 95 },
+    specs: {
+      socket: 'LGA 1851',
+      chipset: 'Z890',
+      formFactor: 'ATX',
+      vrmPhases: 22,
+      m2Slots: 5,
+      maxRamSpeed: 9500,
+      networking: '10GbE + Wi-Fi 7',
+      price: 524
+    },
+    highlights: [
+      '10GbE Aquantia Ethernet + Wi-Fi 7 built-in',
+      'D5 Bionic Corsa AI memory tuning up to 9500 MT/s',
+      'Massive Fins-Array VRM cooling with heatpipe'
+    ]
+  },
+  {
+    id: 'msi-mag-z790-tomahawk',
+    name: 'MAG Z790 Tomahawk Max WiFi',
+    brand: 'MSI',
+    category: 'motherboard',
+    tier: 'Performance',
+    year: 2024,
+    price: 234,
+    msrp: 259,
+    streetRange: '$219 – $249',
+    image: 'images/mobo-performance.jpg',
+    scores: { overall: 89, performance: 88, efficiency: 91, value: 95, features: 89 },
+    benchmarks: { vrmScore: 90, connectivity: 89, ocHeadroom: 89 },
+    specs: {
+      socket: 'LGA 1700',
+      chipset: 'Z790',
+      formFactor: 'ATX',
+      vrmPhases: 18,
+      m2Slots: 4,
+      maxRamSpeed: 7800,
+      networking: '2.5GbE + Wi-Fi 7',
+      price: 234
+    },
+    highlights: [
+      'Rock-solid 16+1+1 90A VRM handles 14900K effortlessly',
+      'Upgraded Wi-Fi 7 & PCIe 5.0 M.2 slot on LGA 1700',
+      'Clean matte-black stealth aesthetic'
+    ]
+  },
+  {
+    id: 'asus-tuf-z790-pro',
+    name: 'TUF Gaming Z790-Pro WiFi',
+    brand: 'ASUS',
+    category: 'motherboard',
+    tier: 'Performance',
+    year: 2023,
+    price: 214,
+    msrp: 239,
+    streetRange: '$199 – $229',
+    image: 'images/mobo-performance.jpg',
+    scores: { overall: 88, performance: 86, efficiency: 92, value: 95, features: 87 },
+    benchmarks: { vrmScore: 88, connectivity: 86, ocHeadroom: 87 },
+    specs: {
+      socket: 'LGA 1700',
+      chipset: 'Z790',
+      formFactor: 'ATX',
+      vrmPhases: 18,
+      m2Slots: 4,
+      maxRamSpeed: 7800,
+      networking: '2.5GbE + Wi-Fi 6E',
+      price: 214
+    },
+    highlights: [
+      'Military-grade TUF chokes & 5K metallic capacitors',
+      'Front USB 20Gbps Type-C with 30W PD fast charging',
+      'Great value LGA 1700 pairing for i5-14600K & i7-14700K'
+    ]
+  },
+  {
+    id: 'asrock-b650e-steel-legend',
+    name: 'B650E Steel Legend WiFi',
+    brand: 'ASRock',
+    category: 'motherboard',
+    tier: 'Budget',
+    year: 2023,
+    price: 189,
+    msrp: 199,
+    streetRange: '$179 – $199',
+    image: 'images/mobo-performance.jpg',
+    scores: { overall: 88, performance: 85, efficiency: 94, value: 98, features: 88 },
+    benchmarks: { vrmScore: 88, connectivity: 86, ocHeadroom: 86 },
+    specs: {
+      socket: 'AM5',
+      chipset: 'B650E',
+      formFactor: 'ATX',
+      vrmPhases: 19,
+      m2Slots: 3,
+      maxRamSpeed: 7600,
+      networking: '2.5GbE + Wi-Fi 6E',
+      price: 189
+    },
+    highlights: [
+      'Full PCIe 5.0 GPU + PCIe 5.0 M.2 support under $200',
+      '8-layer PCB with 16+2+1 power delivery',
+      'Unbeatable budget AM5 foundation for 9800X3D'
+    ]
+  },
+
+  // ===================== PSUs (10) =====================
+  {
+    id: 'seasonic-prime-tx-1600',
+    name: 'PRIME TX-1600 ATX 3.1',
+    brand: 'Seasonic',
+    category: 'psu',
+    tier: 'Flagship',
+    year: 2024,
+    price: 685,
+    msrp: 549,
+    streetRange: '$650 – $720',
+    image: 'images/psu-titanium.jpg',
+    scores: { overall: 98, performance: 100, efficiency: 99, value: 78, features: 98 },
+    benchmarks: { efficiencyPct: 96, rippleControl: 100, acoustics: 94 },
+    specs: {
+      wattage: 1600,
+      efficiencyRating: '80+ Titanium',
+      atxStandard: 'ATX 3.1 / PCIe 5.1',
+      pcie5Connectors: 2,
+      modularity: 'Full Modular',
+      warranty: 12,
+      price: 685
+    },
+    highlights: [
+      'Dual native 12V-2x6 connectors for multi-GPU or RTX 5090',
+      '80 PLUS Titanium & Cybenetics Titanium ultra-low ripple',
+      'Industry-leading 12-year warranty & Noctua-grade quiet fan'
+    ]
+  },
+  {
+    id: 'corsair-hx1500i',
+    name: 'HX1500i Platinum ATX 3.0',
+    brand: 'Corsair',
+    category: 'psu',
+    tier: 'Enthusiast',
+    year: 2024,
+    price: 340,
+    msrp: 349,
+    streetRange: '$320 – $360',
+    image: 'images/psu-modular.jpg',
+    scores: { overall: 93, performance: 95, efficiency: 94, value: 90, features: 95 },
+    benchmarks: { efficiencyPct: 93, rippleControl: 95, acoustics: 93 },
+    specs: {
+      wattage: 1500,
+      efficiencyRating: '80+ Platinum',
+      atxStandard: 'ATX 3.0 / PCIe 5.0',
+      pcie5Connectors: 1,
+      modularity: 'Full Modular',
+      warranty: 10,
+      price: 340
+    },
+    highlights: [
+      'Digital iCUE telemetry monitors real-time wattage & efficiency',
+      'Zero RPM fluid-dynamic bearing fan stays silent under 600W',
+      '105°C Japanese electrolytic capacitors'
+    ]
+  },
+  {
+    id: 'bequiet-dark-power-13-1000',
+    name: 'Dark Power 13 1000W',
+    brand: 'be quiet!',
+    category: 'psu',
+    tier: 'Enthusiast',
+    year: 2023,
+    price: 254,
+    msrp: 249,
+    streetRange: '$239 – $269',
+    image: 'images/psu-titanium.jpg',
+    scores: { overall: 92, performance: 88, efficiency: 97, value: 94, features: 91 },
+    benchmarks: { efficiencyPct: 95, rippleControl: 94, acoustics: 99 },
+    specs: {
+      wattage: 1000,
+      efficiencyRating: '80+ Titanium',
+      atxStandard: 'ATX 3.0 / PCIe 5.0',
+      pcie5Connectors: 1,
+      modularity: 'Full Modular',
+      warranty: 10,
+      price: 254
+    },
+    highlights: [
+      'Virtually inaudible frameless Silent Wings fan',
+      '80+ Titanium efficiency up to 95.8% at $249',
+      'Overclocking key switches between multi-rail & single-rail'
+    ]
+  },
+  {
+    id: 'asus-rog-thor-1200p2',
+    name: 'ROG Thor 1200W Platinum II',
+    brand: 'ASUS',
+    category: 'psu',
+    tier: 'Flagship',
+    year: 2024,
+    price: 369,
+    msrp: 369,
+    streetRange: '$349 – $389',
+    image: 'images/psu-titanium.jpg',
+    scores: { overall: 94, performance: 94, efficiency: 95, value: 82, features: 99 },
+    benchmarks: { efficiencyPct: 94, rippleControl: 97, acoustics: 98 },
+    specs: {
+      wattage: 1200,
+      efficiencyRating: '80+ Platinum',
+      atxStandard: 'ATX 3.0 / PCIe 5.0',
+      pcie5Connectors: 1,
+      modularity: 'Full Modular',
+      warranty: 10,
+      price: 369
+    },
+    highlights: [
+      'Built-in OLED live wattage display on the side panel',
+      'Lambda A++ certified ultra-quiet ROG thermal heatsinks',
+      'Sleeved braided cables included out of the box'
+    ]
+  },
+  {
+    id: 'msi-meg-ai1300p',
+    name: 'MEG Ai1300P PCIe 5.0',
+    brand: 'MSI',
+    category: 'psu',
+    tier: 'Flagship',
+    year: 2024,
+    price: 319,
+    msrp: 329,
+    streetRange: '$299 – $339',
+    image: 'images/psu-modular.jpg',
+    scores: { overall: 93, performance: 95, efficiency: 94, value: 88, features: 96 },
+    benchmarks: { efficiencyPct: 93, rippleControl: 96, acoustics: 92 },
+    specs: {
+      wattage: 1300,
+      efficiencyRating: '80+ Platinum',
+      atxStandard: 'ATX 3.0 / PCIe 5.0',
+      pcie5Connectors: 1,
+      modularity: 'Full Modular',
+      warranty: 10,
+      price: 319
+    },
+    highlights: [
+      'Software-synced real-time wattage & GPU load telemetry',
+      'Withstands up to 2x total power excursions for flagship GPUs',
+      'Compact 160mm length fits mid-tower cases cleanly'
+    ]
+  },
+  {
+    id: 'seasonic-vertex-gx-1000',
+    name: 'Vertex GX-1000 ATX 3.1',
+    brand: 'Seasonic',
+    category: 'psu',
+    tier: 'Enthusiast',
+    year: 2024,
+    price: 202,
+    msrp: 199,
+    streetRange: '$189 – $215',
+    image: 'images/psu-modular.jpg',
+    scores: { overall: 92, performance: 90, efficiency: 93, value: 95, features: 93 },
+    benchmarks: { efficiencyPct: 92, rippleControl: 95, acoustics: 95 },
+    specs: {
+      wattage: 1000,
+      efficiencyRating: '80+ Gold',
+      atxStandard: 'ATX 3.1 / PCIe 5.1',
+      pcie5Connectors: 1,
+      modularity: 'Full Modular',
+      warranty: 12,
+      price: 202
+    },
+    highlights: [
+      'Native ATX 3.1 & 12V-2x6 safety connector under $200',
+      '12-year Seasonic warranty & braided textured cables',
+      'Hybrid silent fan control keeps acoustics whisper-low'
+    ]
+  },
+  {
+    id: 'corsair-rm1000x-shift',
+    name: 'RM1000x SHIFT ATX 3.1',
+    brand: 'Corsair',
+    category: 'psu',
+    tier: 'Enthusiast',
+    year: 2024,
+    price: 189,
+    msrp: 189,
+    streetRange: '$179 – $199',
+    image: 'images/psu-modular.jpg',
+    scores: { overall: 91, performance: 89, efficiency: 92, value: 96, features: 95 },
+    benchmarks: { efficiencyPct: 92, rippleControl: 94, acoustics: 94 },
+    specs: {
+      wattage: 1000,
+      efficiencyRating: '80+ Gold',
+      atxStandard: 'ATX 3.1 / PCIe 5.1',
+      pcie5Connectors: 1,
+      modularity: 'Side Modular',
+      warranty: 10,
+      price: 189
+    },
+    highlights: [
+      'Revolutionary side-mounted modular connectors simplify cabling',
+      'Type-5 Micro-Fit connectors save precious PSU shroud space',
+      'Cybenetics Gold & A- noise certification'
+    ]
+  },
+  {
+    id: 'superflower-leadex-vii-1000',
+    name: 'Leadex VII XG 1000W',
+    brand: 'Super Flower',
+    category: 'psu',
+    tier: 'Performance',
+    year: 2024,
+    price: 179,
+    msrp: 179,
+    streetRange: '$169 – $189',
+    image: 'images/psu-titanium.jpg',
+    scores: { overall: 91, performance: 90, efficiency: 93, value: 96, features: 90 },
+    benchmarks: { efficiencyPct: 92, rippleControl: 97, acoustics: 93 },
+    specs: {
+      wattage: 1000,
+      efficiencyRating: '80+ Gold',
+      atxStandard: 'ATX 3.0 / PCIe 5.0',
+      pcie5Connectors: 1,
+      modularity: 'Full Modular',
+      warranty: 10,
+      price: 179
+    },
+    highlights: [
+      'Cybenetics Platinum real-world efficiency at a Gold price',
+      'Tightest voltage regulation in the sub-$180 1000W tier',
+      '140mm FDB fan with dedicated ECO thermal switch'
+    ]
+  },
+  {
+    id: 'msi-mag-a850gl',
+    name: 'MAG A850GL PCIe 5.1',
+    brand: 'MSI',
+    category: 'psu',
+    tier: 'Performance',
+    year: 2024,
+    price: 117,
+    msrp: 119,
+    streetRange: '$109 – $125',
+    image: 'images/psu-modular.jpg',
+    scores: { overall: 87, performance: 84, efficiency: 91, value: 98, features: 89 },
+    benchmarks: { efficiencyPct: 91, rippleControl: 90, acoustics: 89 },
+    specs: {
+      wattage: 850,
+      efficiencyRating: '80+ Gold',
+      atxStandard: 'ATX 3.1 / PCIe 5.1',
+      pcie5Connectors: 1,
+      modularity: 'Full Modular',
+      warranty: 7,
+      price: 117
+    },
+    highlights: [
+      'Dual-color yellow 12V-2x6 plug confirms safe full seating',
+      'Compact 140mm chassis fits virtually every ATX case',
+      'Best-selling 850W ATX 3.1 value unit at $119'
+    ]
+  },
+  {
+    id: 'corsair-rm750e',
+    name: 'RM750e ATX 3.1 (2025)',
+    brand: 'Corsair',
+    category: 'psu',
+    tier: 'Budget',
+    year: 2025,
+    price: 97,
+    msrp: 99,
+    streetRange: '$89 – $105',
+    image: 'images/psu-modular.jpg',
+    scores: { overall: 85, performance: 80, efficiency: 91, value: 99, features: 87 },
+    benchmarks: { efficiencyPct: 91, rippleControl: 90, acoustics: 91 },
+    specs: {
+      wattage: 750,
+      efficiencyRating: '80+ Gold',
+      atxStandard: 'ATX 3.1 / PCIe 5.1',
+      pcie5Connectors: 1,
+      modularity: 'Full Modular',
+      warranty: 7,
+      price: 97
+    },
+    highlights: [
+      'Native 12V-2x6 cable & ATX 3.1 compliance under $100',
+      'Modern Standby wake-from-sleep support',
+      'Ideal reliable foundation for RTX 5070 / RX 9070 builds'
+    ]
+  }
+];
+
+const QUICK_MATCHUPS = [
+  {
+    id: 'gpu-titan-clash',
+    title: 'RTX 5090 vs RTX 5080 vs RX 9070 XT',
+    subtitle: 'Flagship GPU Showdown',
+    category: 'gpu',
+    ids: ['rtx-5090', 'rtx-5080', 'rx-9070-xt']
+  },
+  {
+    id: 'cpu-gaming-crown',
+    title: '9950X3D vs 9800X3D vs Core Ultra 9 285K',
+    subtitle: 'Next-Gen CPU Arena',
+    category: 'cpu',
+    ids: ['ryzen-9-9950x3d', 'ryzen-7-9800x3d', 'core-ultra-9-285k']
+  },
+  {
+    id: 'nvme-gen5-vs-gen4',
+    title: 'Samsung 9100 PRO vs T705 vs 990 PRO',
+    subtitle: 'PCIe 5.0 vs 4.0 Speed Test',
+    category: 'storage',
+    ids: ['samsung-9100-pro-2tb', 'crucial-t705-2tb', 'samsung-990-pro-2tb']
+  },
+  {
+    id: 'ddr5-sweetspot',
+    title: 'DDR5-8000 vs CL28 EXPO vs DDR5-6400',
+    subtitle: 'Bandwidth vs Low Latency',
+    category: 'ram',
+    ids: ['kingston-fury-renegade-48', 'gskill-flare-x5-32', 'gskill-trident-z5-royal-64']
+  }
+];
+
+const BUILD_PRESETS = [
+  {
+    id: 'neon-4k-ultimate',
+    name: '4K Ultimate Neon Rig',
+    tagline: 'No-compromise 4K 240Hz & AI powerhouse',
+    parts: {
+      cpu: 'ryzen-9-9950x3d',
+      gpu: 'rtx-5090',
+      motherboard: 'asus-rog-x870e-hero',
+      ram: 'gskill-trident-z5-royal-64',
+      storage: 'samsung-9100-pro-2tb',
+      psu: 'seasonic-prime-tx-1600'
+    }
+  },
+  {
+    id: '1440p-value-sweeper',
+    name: '1440p Price/Perf Sweeper',
+    tagline: 'Maximum FPS per dollar on AM5',
+    parts: {
+      cpu: 'ryzen-7-9800x3d',
+      gpu: 'rx-9070-xt',
+      motherboard: 'gigabyte-x870-aorus-elite',
+      ram: 'gskill-trident-z5-neo-32',
+      storage: 'wd-black-sn850x-2tb',
+      psu: 'msi-mag-a850gl'
+    }
+  },
+  {
+    id: 'creator-workstation',
+    name: 'Arrow Lake Creator Rig',
+    tagline: '24-core rendering, 96GB RAM & 4TB NVMe',
+    parts: {
+      cpu: 'core-ultra-9-285k',
+      gpu: 'rtx-5080',
+      motherboard: 'asus-rog-z890-hero',
+      ram: 'corsair-dominator-96',
+      storage: 'kingston-fury-renegade-4tb',
+      psu: 'msi-meg-ai1300p'
+    }
+  },
+  {
+    id: 'cyber-budget-starter',
+    name: 'Cyber Budget 1080p/1440p',
+    tagline: 'Smart AM5 + 12GB GPU starter build',
+    parts: {
+      cpu: 'ryzen-5-9600x',
+      gpu: 'arc-b580',
+      motherboard: 'asrock-b650e-steel-legend',
+      ram: 'crucial-pro-oc-32',
+      storage: 'crucial-p3-plus-2tb',
+      psu: 'corsair-rm750e'
+    }
+  }
+];
+
+
+// PC-COMPARE // Interactive Comparison Engine, Versus Insights & PC Builder
+
+(() => {
+  'use strict';
+
+  const MAX_COMPARE = 4;
+  const BUILD_STORAGE_KEY = 'pc_compare_rig_v2';
+  const BUILD_SLOT_ORDER = ['cpu', 'gpu', 'motherboard', 'ram', 'storage', 'psu'];
+
+  const SERIES_COLORS = [
+    { stroke: '#00f0ff', fill: 'rgba(0, 240, 255, 0.22)', glow: 'rgba(0, 240, 255, 0.55)' },
+    { stroke: '#3b82f6', fill: 'rgba(59, 130, 246, 0.22)', glow: 'rgba(59, 130, 246, 0.55)' },
+    { stroke: '#818cf8', fill: 'rgba(129, 140, 248, 0.22)', glow: 'rgba(129, 140, 248, 0.55)' },
+    { stroke: '#38bdf8', fill: 'rgba(56, 189, 248, 0.22)', glow: 'rgba(56, 189, 248, 0.55)' }
+  ];
+
+  const CATEGORY_ICONS = {
+    all: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
+    gpu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="9" cy="12" r="3"/><circle cx="16.5" cy="12" r="2.2"/><path d="M5 18v2M9 18v2M15 18v2"/></svg>`,
+    cpu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="0.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>`,
+    ram: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="9" rx="1.5"/><path d="M6 16v3M10 16v3M14 16v3M18 16v3M6 10h2M11 10h2M16 10h2"/></svg>`,
+    storage: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><rect x="6" y="9" width="5" height="6" rx="0.8"/><path d="M14 10h4M14 14h4"/></svg>`,
+    motherboard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="6" y="6" width="6" height="6" rx="1"/><path d="M15 6v6M18 6v6M6 16h12M6 19h8"/></svg>`,
+    psu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="10" cy="12" r="4"/><path d="M10 8v8M6 12h8M17 9h2M17 12h2M17 15h2"/></svg>`
+  };
+
+  // Application State
+  const state = {
+    activeCategory: 'all',
+    searchQuery: '',
+    brandFilter: 'all',
+    sortBy: 'overall-desc',
+    compareIds: ['rtx-5090', 'rtx-5080', 'rx-9070-xt'],
+    baselineId: 'rtx-5090',
+    diffOnly: false,
+    modalComponentId: null,
+    build: {
+      cpu: 'ryzen-7-9800x3d',
+      gpu: 'rx-9070-xt',
+      motherboard: 'gigabyte-x870-aorus-elite',
+      ram: 'gskill-trident-z5-neo-32',
+      storage: 'wd-black-sn850x-2tb',
+      psu: 'msi-mag-a850gl'
+    }
+  };
+
+  // DOM References
+  const els = {
+    statTotalParts: document.getElementById('stat-total-parts'),
+    navCompareCount: document.getElementById('nav-compare-count'),
+    navBuildCount: document.getElementById('nav-build-count'),
+    matchupsGrid: document.getElementById('matchups-grid'),
+    categoryTabs: document.getElementById('category-tabs'),
+    catalogResultsCount: document.getElementById('catalog-results-count'),
+    searchInput: document.getElementById('search-input'),
+    brandFilter: document.getElementById('brand-filter'),
+    sortSelect: document.getElementById('sort-select'),
+    btnResetFilters: document.getElementById('btn-reset-filters'),
+    btnQuickSearch: document.getElementById('btn-quick-search'),
+    componentsGrid: document.getElementById('components-grid'),
+    arenaSubtitle: document.getElementById('arena-subtitle'),
+    arenaAddSelect: document.getElementById('arena-add-select'),
+    toggleDiffOnly: document.getElementById('toggle-diff-only'),
+    btnCopySummary: document.getElementById('btn-copy-summary'),
+    btnClearCompare: document.getElementById('btn-clear-compare'),
+    arenaContent: document.getElementById('arena-content'),
+    buildPresetsGrid: document.getElementById('build-presets-grid'),
+    builderSlots: document.getElementById('builder-slots'),
+    builderTelemetry: document.getElementById('builder-telemetry'),
+    btnCopyBuild: document.getElementById('btn-copy-build'),
+    btnClearBuild: document.getElementById('btn-clear-build'),
+    compareDock: document.getElementById('compare-dock'),
+    dockCategoryTag: document.getElementById('dock-category-tag'),
+    dockSlotsCount: document.getElementById('dock-slots-count'),
+    dockItems: document.getElementById('dock-items'),
+    dockClearBtn: document.getElementById('dock-clear-btn'),
+    detailModal: document.getElementById('detail-modal'),
+    modalClose: document.getElementById('modal-close'),
+    modalBody: document.getElementById('modal-body'),
+    toastContainer: document.getElementById('toast-container')
+  };
+
+  // Helpers
+  const getById = (id) => COMPONENTS.find((c) => c.id === id);
+
+  const escapeHtml = (str) =>
+    String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  const formatCurrency = (val) => `$${Number(val).toLocaleString('en-US')}`;
+
+  const getPriceDeltaBadge = (comp) => {
+    if (!comp.msrp || comp.msrp <= 0) return '';
+    const diffPct = Math.round(((comp.price - comp.msrp) / comp.msrp) * 100);
+    if (diffPct >= 15) {
+      return `<span class="price-delta-tag price-up">+${diffPct}% vs MSRP</span>`;
+    }
+    if (diffPct <= -5) {
+      return `<span class="price-delta-tag price-down">${diffPct}% vs MSRP</span>`;
+    }
+    return `<span class="price-delta-tag price-flat">Near MSRP</span>`;
+  };
+
+  const formatSpecValue = (val, specDef) => {
+    if (val === undefined || val === null) return '—';
+    if (specDef.type === 'currency') return formatCurrency(val);
+    if (specDef.type === 'number') {
+      const formatted = Number(val).toLocaleString('en-US');
+      return specDef.unit ? `${formatted} ${specDef.unit}` : formatted;
+    }
+    return String(val);
+  };
+
+  const getMiniSpecs = (comp) => {
+    const schema = CATEGORIES[comp.category].specSchema;
+    const picks = schema.filter((s) => s.key !== 'price').slice(0, 4);
+    return picks.map((s) => ({
+      label: s.label.replace(/Shading Units \/ /, '').replace(/Max Seq\. /, 'Seq. '),
+      value: formatSpecValue(comp.specs[s.key], s)
+    }));
+  };
+
+  const showToast = (message, type = 'info') => {
+    const toast = document.createElement('div');
+    toast.className = `toast ${type === 'warn' ? 'toast-warn' : ''}`;
+    toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+    els.toastContainer.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateX(24px)';
+      toast.style.transition = 'all 220ms ease';
+      setTimeout(() => toast.remove(), 240);
+    }, 3000);
+  };
+
+  // Persistence: URL Hash & LocalStorage for Rig Builder
+  const loadFromHash = () => {
+    const hash = window.location.hash || '';
+    const match = hash.match(/compare=([a-z0-9,-]+)/i);
+    if (!match) return;
+    const ids = match[1].split(',').filter((id) => Boolean(getById(id)));
+    if (ids.length > 0) {
+      const firstCat = getById(ids[0]).category;
+      const validIds = ids.filter((id) => getById(id).category === firstCat).slice(0, MAX_COMPARE);
+      if (validIds.length > 0) {
+        state.compareIds = validIds;
+        state.baselineId = validIds[0];
+      }
+    }
+  };
+
+  const syncHash = () => {
+    if (state.compareIds.length > 0) {
+      const nextHash = `#compare=${state.compareIds.join(',')}`;
+      if (window.location.hash !== nextHash) {
+        history.replaceState(null, '', nextHash);
+      }
+    } else if (window.location.hash.startsWith('#compare=')) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  };
+
+  const loadBuildFromStorage = () => {
+    try {
+      const raw = localStorage.getItem(BUILD_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        BUILD_SLOT_ORDER.forEach((slot) => {
+          const val = parsed[slot];
+          state.build[slot] = val && getById(val) ? val : null;
+        });
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const saveBuildToStorage = () => {
+    try {
+      localStorage.setItem(BUILD_STORAGE_KEY, JSON.stringify(state.build));
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  // Comparison Actions
+  const toggleCompare = (id) => {
+    const comp = getById(id);
+    if (!comp) return;
+
+    const existingIdx = state.compareIds.indexOf(id);
+    if (existingIdx !== -1) {
+      state.compareIds.splice(existingIdx, 1);
+      if (state.baselineId === id) {
+        state.baselineId = state.compareIds[0] || null;
+      }
+      showToast(`Removed ${comp.name} from comparison.`);
+      renderAll();
+      return;
+    }
+
+    if (state.compareIds.length > 0) {
+      const activeCompareCat = getById(state.compareIds[0]).category;
+      if (comp.category !== activeCompareCat) {
+        state.compareIds = [id];
+        state.baselineId = id;
+        showToast(
+          `Switched comparison class to ${CATEGORIES[comp.category].fullName} (${comp.name}).`,
+          'warn'
+        );
+        renderAll();
+        return;
+      }
+    }
+
+    if (state.compareIds.length >= MAX_COMPARE) {
+      showToast(`Maximum ${MAX_COMPARE} components can be compared side-by-side.`, 'warn');
+      return;
+    }
+
+    state.compareIds.push(id);
+    if (!state.baselineId) state.baselineId = id;
+    showToast(`Added ${comp.name} to Comparison Arena.`);
+    renderAll();
+  };
+
+  const loadMatchup = (matchup) => {
+    const validIds = matchup.ids.filter((id) => Boolean(getById(id))).slice(0, MAX_COMPARE);
+    if (!validIds.length) return;
+    state.compareIds = [...validIds];
+    state.baselineId = validIds[0];
+    renderAll();
+    showToast(`Loaded matchup: ${matchup.title}`);
+    document.getElementById('arena').scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const clearComparison = () => {
+    state.compareIds = [];
+    state.baselineId = null;
+    renderAll();
+    showToast('Comparison Arena cleared.');
+  };
+
+  const setBaseline = (id) => {
+    if (!state.compareIds.includes(id)) return;
+    state.baselineId = id;
+    renderArena();
+    const comp = getById(id);
+    if (comp) showToast(`Baseline set to ${comp.name}.`);
+  };
+
+  // PC Builder Actions
+  const setBuildPart = (category, id, announce = true) => {
+    if (!BUILD_SLOT_ORDER.includes(category)) return;
+    state.build[category] = id && getById(id) ? id : null;
+    saveBuildToStorage();
+    renderCatalog();
+    renderBuilder();
+    if (announce) {
+      if (state.build[category]) {
+        const comp = getById(state.build[category]);
+        showToast(`Equipped ${comp.name} in PC Builder.`);
+      } else {
+        showToast(`Cleared ${CATEGORIES[category].fullName} slot.`);
+      }
+    }
+  };
+
+  const loadBuildPreset = (preset) => {
+    BUILD_SLOT_ORDER.forEach((slot) => {
+      const id = preset.parts[slot];
+      state.build[slot] = id && getById(id) ? id : null;
+    });
+    saveBuildToStorage();
+    renderCatalog();
+    renderBuilder();
+    showToast(`Loaded rig preset: ${preset.name}`);
+  };
+
+  const clearBuild = () => {
+    BUILD_SLOT_ORDER.forEach((slot) => {
+      state.build[slot] = null;
+    });
+    saveBuildToStorage();
+    renderCatalog();
+    renderBuilder();
+    showToast('PC Builder reset.');
+  };
+
+  // Render Quick Matchups
+  const renderMatchups = () => {
+    els.matchupsGrid.innerHTML = QUICK_MATCHUPS.map(
+      (m) => `
+      <button type="button" class="matchup-card" data-matchup-id="${m.id}">
+        <span class="matchup-sub">${escapeHtml(m.subtitle)}</span>
+        <span class="matchup-title">${escapeHtml(m.title)}</span>
+        <span class="matchup-cta">
+          <span>Load ${m.ids.length}-Way Matrix</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </button>
+    `
+    ).join('');
+  };
+
+  // Render Category Tabs
+  const renderCategoryTabs = () => {
+    const counts = { all: COMPONENTS.length };
+    Object.keys(CATEGORIES).forEach((cat) => {
+      counts[cat] = COMPONENTS.filter((c) => c.category === cat).length;
+    });
+
+    const tabs = [
+      { id: 'all', label: 'All Hardware', count: counts.all },
+      ...Object.values(CATEGORIES).map((c) => ({
+        id: c.id,
+        label: c.label,
+        count: counts[c.id]
+      }))
+    ];
+
+    els.categoryTabs.innerHTML = tabs
+      .map(
+        (t) => `
+        <button
+          type="button"
+          class="cat-tab ${state.activeCategory === t.id ? 'active' : ''}"
+          role="tab"
+          aria-selected="${state.activeCategory === t.id}"
+          data-cat="${t.id}"
+        >
+          ${CATEGORY_ICONS[t.id] || ''}
+          <span>${escapeHtml(t.label)}</span>
+          <span class="cat-count">${t.count}</span>
+        </button>
+      `
+      )
+      .join('');
+  };
+
+  // Populate Brand Filter based on active category
+  const renderBrandOptions = () => {
+    const pool =
+      state.activeCategory === 'all'
+        ? COMPONENTS
+        : COMPONENTS.filter((c) => c.category === state.activeCategory);
+    const brands = Array.from(new Set(pool.map((c) => c.brand))).sort();
+
+    if (state.brandFilter !== 'all' && !brands.includes(state.brandFilter)) {
+      state.brandFilter = 'all';
+    }
+
+    els.brandFilter.innerHTML =
+      `<option value="all">All Brands (${brands.length})</option>` +
+      brands
+        .map(
+          (b) =>
+            `<option value="${escapeHtml(b)}" ${state.brandFilter === b ? 'selected' : ''}>${escapeHtml(b)}</option>`
+        )
+        .join('');
+  };
+
+  // Filter & Sort Catalog
+  const getFilteredComponents = () => {
+    const q = state.searchQuery.trim().toLowerCase();
+    let list = COMPONENTS.filter((c) => {
+      if (state.activeCategory !== 'all' && c.category !== state.activeCategory) return false;
+      if (state.brandFilter !== 'all' && c.brand !== state.brandFilter) return false;
+      if (q) {
+        const haystack = [
+          c.name,
+          c.brand,
+          c.category,
+          CATEGORIES[c.category].fullName,
+          c.tier,
+          ...Object.values(c.specs),
+          ...c.highlights
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      return true;
+    });
+
+    list.sort((a, b) => {
+      switch (state.sortBy) {
+        case 'perf-desc':
+          return b.scores.performance - a.scores.performance;
+        case 'value-desc':
+          return b.scores.value - a.scores.value;
+        case 'price-asc':
+          return a.price - b.price;
+        case 'price-desc':
+          return b.price - a.price;
+        case 'year-desc':
+          return b.year - a.year || b.scores.overall - a.scores.overall;
+        case 'overall-desc':
+        default:
+          return b.scores.overall - a.scores.overall;
+      }
+    });
+
+    return list;
+  };
+
+  // Render Catalog Grid (with Local Hardware Images + Build Button)
+  const renderCatalog = () => {
+    const filtered = getFilteredComponents();
+    els.catalogResultsCount.textContent = `Showing ${filtered.length} of ${COMPONENTS.length} components`;
+
+    if (filtered.length === 0) {
+      els.componentsGrid.innerHTML = `
+        <div class="empty-state">
+          <h3>No matching components found</h3>
+          <p>Try adjusting your search query, brand filter, or selected hardware class.</p>
+          <button type="button" class="btn-outline btn-sm" id="inline-reset-filters">Reset All Filters</button>
+        </div>
+      `;
+      return;
+    }
+
+    els.componentsGrid.innerHTML = filtered
+      .map((comp) => {
+        const isSelected = state.compareIds.includes(comp.id);
+        const isInBuild = state.build[comp.category] === comp.id;
+        const catInfo = CATEGORIES[comp.category];
+        const miniSpecs = getMiniSpecs(comp);
+
+        return `
+        <article class="comp-card ${isSelected ? 'selected' : ''}" data-id="${comp.id}">
+          <div class="comp-media" data-action="detail" data-id="${comp.id}">
+            <img src="${escapeHtml(comp.image)}" alt="${escapeHtml(comp.brand + ' ' + comp.name)}" loading="lazy" />
+            <div class="comp-media-top">
+              <div class="comp-badges">
+                <span class="badge-cat">${escapeHtml(catInfo.label)}</span>
+                <span class="badge-tier">${escapeHtml(comp.tier)}</span>
+              </div>
+              <div class="score-pill" title="Overall Telemetry Score">
+                <span class="score-pill-val">${comp.scores.overall}</span>
+                <span class="score-pill-lbl">SCORE</span>
+              </div>
+            </div>
+            <div class="comp-media-bottom">
+              <span class="comp-brand">${escapeHtml(comp.brand)} · ${comp.year}</span>
+            </div>
+          </div>
+
+          <h3 class="comp-name" style="margin-bottom:0.75rem;" data-action="detail" data-id="${comp.id}">${escapeHtml(comp.name)}</h3>
+
+          <div class="comp-specs-mini">
+            ${miniSpecs
+              .map(
+                (s) => `
+              <div class="mini-spec">
+                <span class="mini-spec-k">${escapeHtml(s.label)}</span>
+                <span class="mini-spec-v">${escapeHtml(s.value)}</span>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+
+          <div class="comp-card-footer">
+            <div class="comp-price-block">
+              <div class="comp-price" title="Street Range: ${escapeHtml(comp.streetRange || formatCurrency(comp.price))}">${formatCurrency(comp.price)}</div>
+              ${getPriceDeltaBadge(comp)}
+            </div>
+            <div class="comp-actions">
+              <button type="button" class="comp-build-btn ${isInBuild ? 'in-build' : ''}" data-action="build" data-id="${comp.id}" title="Equip in PC Builder">
+                ${isInBuild ? '✓ Rig' : '+ Rig'}
+              </button>
+              <button type="button" class="btn-compare-toggle ${isSelected ? 'active' : ''}" data-action="compare" data-id="${comp.id}">
+                ${isSelected ? '✓ Added' : '+ Compare'}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+      })
+      .join('');
+  };
+
+  // Render Floating Compare Dock & Nav Badge
+  const renderDock = () => {
+    const count = state.compareIds.length;
+    els.navCompareCount.textContent = String(count);
+
+    if (count === 0) {
+      els.compareDock.classList.add('hidden');
+      return;
+    }
+
+    const items = state.compareIds.map(getById).filter(Boolean);
+    const cat = CATEGORIES[items[0].category];
+    els.compareDock.classList.remove('hidden');
+    els.dockCategoryTag.textContent = cat.label.toUpperCase();
+    els.dockSlotsCount.textContent = `${count} / ${MAX_COMPARE}`;
+
+    els.dockItems.innerHTML = items
+      .map(
+        (c, idx) => `
+        <span class="dock-chip" style="border-color: ${SERIES_COLORS[idx].stroke}66;">
+          <span class="col-series-dot" style="background:${SERIES_COLORS[idx].stroke}; box-shadow:0 0 8px ${SERIES_COLORS[idx].stroke}; margin-right:0;"></span>
+          <span>${escapeHtml(c.name)}</span>
+          <button type="button" class="dock-chip-remove" data-remove-id="${c.id}" aria-label="Remove ${escapeHtml(c.name)}">&times;</button>
+        </span>
+      `
+      )
+      .join('');
+  };
+
+  // Build Circular SVG Score Ring (Versus-Style)
+  const buildScoreRingSvg = (score, strokeColor) => {
+    const r = 24;
+    const circ = 2 * Math.PI * r;
+    const offset = circ * (1 - score / 100);
+    return `
+      <div class="score-ring">
+        <svg viewBox="0 0 58 58">
+          <circle cx="29" cy="29" r="${r}" fill="none" stroke="rgba(0, 175, 255, 0.16)" stroke-width="4.5" />
+          <circle cx="29" cy="29" r="${r}" fill="none" stroke="${strokeColor}" stroke-width="4.5"
+            stroke-linecap="round"
+            stroke-dasharray="${circ.toFixed(1)}"
+            stroke-dashoffset="${offset.toFixed(1)}"
+            style="filter: drop-shadow(0 0 5px ${strokeColor});" />
+        </svg>
+        <span class="score-ring-val">${score}</span>
+      </div>
+    `;
+  };
+
+  // Build Versus-Style "Why X is Better" Cards
+  const buildVersusReasonsHtml = (items, catInfo) => {
+    if (items.length < 2) return '';
+
+    const cardsHtml = items
+      .map((comp, idx) => {
+        const others = items.filter((o) => o.id !== comp.id);
+        const color = SERIES_COLORS[idx % SERIES_COLORS.length];
+        const reasons = [];
+
+        // Check numeric & currency spec advantages against peer average / best peer
+        catInfo.specSchema.forEach((spec) => {
+          if (spec.type !== 'number' && spec.type !== 'currency') return;
+          const myVal = comp.specs[spec.key];
+          if (typeof myVal !== 'number') return;
+
+          const peerVals = others.map((o) => o.specs[spec.key]).filter((v) => typeof v === 'number');
+          if (!peerVals.length) return;
+
+          if (spec.higherIsBetter) {
+            const minPeer = Math.min(...peerVals);
+            if (myVal > minPeer) {
+              const pct = minPeer > 0 ? Math.round(((myVal - minPeer) / minPeer) * 100) : 0;
+              const headline = pct >= 5 ? `${pct}% higher ${spec.label}` : `Higher ${spec.label}`;
+              reasons.push({
+                priority: pct + (myVal >= Math.max(...peerVals) ? 40 : 0),
+                headline,
+                detail: `${formatSpecValue(myVal, spec)} vs ${formatSpecValue(minPeer, spec)}`
+              });
+            }
+          } else {
+            const maxPeer = Math.max(...peerVals);
+            if (myVal < maxPeer) {
+              const diff = maxPeer - myVal;
+              const pct = maxPeer > 0 ? Math.round((diff / maxPeer) * 100) : 0;
+              const headline =
+                spec.type === 'currency'
+                  ? `${formatCurrency(diff)} lower street price`
+                  : `${pct}% lower ${spec.label}`;
+              reasons.push({
+                priority: pct + (myVal <= Math.min(...peerVals) ? 45 : 0),
+                headline,
+                detail: `${formatSpecValue(myVal, spec)} vs ${formatSpecValue(maxPeer, spec)}`
+              });
+            }
+          }
+        });
+
+        // Also check overall / efficiency / value score leads
+        ['performance', 'efficiency', 'value'].forEach((k) => {
+          const myScore = comp.scores[k];
+          const minPeer = Math.min(...others.map((o) => o.scores[k]));
+          if (myScore - minPeer >= 6) {
+            const labelMap = {
+              performance: 'Performance Index',
+              efficiency: 'Power Efficiency',
+              value: 'Value Score'
+            };
+            reasons.push({
+              priority: (myScore - minPeer) * 1.4,
+              headline: `+${myScore - minPeer} pts higher ${labelMap[k]}`,
+              detail: `${myScore}/100 vs ${minPeer}/100`
+            });
+          }
+        });
+
+        reasons.sort((a, b) => b.priority - a.priority);
+        const topReasons = reasons.slice(0, 4);
+
+        const listItems =
+          topReasons.length > 0
+            ? topReasons
+                .map(
+                  (r) => `
+              <li>
+                <span class="versus-check">✓</span>
+                <div>
+                  <strong>${escapeHtml(r.headline)}</strong>
+                  <span class="versus-reason-detail">${escapeHtml(r.detail)}</span>
+                </div>
+              </li>
+            `
+                )
+                .join('')
+            : `<li><span class="versus-check">•</span><div><strong>Balanced all-rounder</strong><span class="versus-reason-detail">${escapeHtml(comp.highlights[0] || 'Solid choice in this class')}</span></div></li>`;
+
+        return `
+          <div class="versus-card hud-frame">
+            <div class="versus-card-head">
+              ${buildScoreRingSvg(comp.scores.overall, color.stroke)}
+              <div>
+                <div class="versus-card-sub">Why pick ${escapeHtml(comp.brand)}</div>
+                <h4 class="versus-card-title">${escapeHtml(comp.name)}</h4>
+              </div>
+            </div>
+            <ul class="versus-reasons">${listItems}</ul>
+          </div>
+        `;
+      })
+      .join('');
+
+    return `
+      <div class="versus-section">
+        <div class="section-header compact">
+          <div>
+            <span class="section-eyebrow">VERSUS-STYLE BREAKDOWN</span>
+            <h3 class="analytics-title" style="font-size:1.15rem;">Why One Beats the Other</h3>
+          </div>
+        </div>
+        <div class="versus-grid">${cardsHtml}</div>
+      </div>
+    `;
+  };
+
+  // Build SVG Radar Chart
+  const buildRadarChart = (items) => {
+    const axes = [
+      { key: 'overall', label: 'Overall' },
+      { key: 'performance', label: 'Performance' },
+      { key: 'efficiency', label: 'Efficiency' },
+      { key: 'value', label: 'Value' },
+      { key: 'features', label: 'Features' }
+    ];
+    const cx = 150;
+    const cy = 150;
+    const radius = 104;
+    const levels = [25, 50, 75, 100];
+
+    const pointAt = (axisIndex, value) => {
+      const angle = (Math.PI * 2 * axisIndex) / axes.length - Math.PI / 2;
+      const r = (value / 100) * radius;
+      return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+    };
+
+    const ringsSvg = levels
+      .map((lvl) => {
+        const pts = axes.map((_, i) => pointAt(i, lvl).join(',')).join(' ');
+        return `<polygon points="${pts}" fill="none" stroke="rgba(0, 195, 255, 0.18)" stroke-width="1" />`;
+      })
+      .join('');
+
+    const spokesSvg = axes
+      .map((axis, i) => {
+        const [x2, y2] = pointAt(i, 100);
+        const [lx, ly] = pointAt(i, 120);
+        return `
+          <line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="rgba(0, 195, 255, 0.22)" stroke-width="1" />
+          <text x="${lx}" y="${ly}" fill="#92b8dd" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle" dominant-baseline="middle">${axis.label}</text>
+        `;
+      })
+      .join('');
+
+    const seriesSvg = items
+      .map((comp, idx) => {
+        const color = SERIES_COLORS[idx % SERIES_COLORS.length];
+        const coords = axes.map((a, i) => pointAt(i, comp.scores[a.key] || 0));
+        const pts = coords.map((p) => p.join(',')).join(' ');
+        const dots = coords
+          .map(
+            ([x, y]) =>
+              `<circle cx="${x}" cy="${y}" r="3.8" fill="${color.stroke}" stroke="#020611" stroke-width="1.5" />`
+          )
+          .join('');
+        return `
+          <polygon points="${pts}" fill="${color.fill}" stroke="${color.stroke}" stroke-width="2.2" style="filter: drop-shadow(0 0 6px ${color.glow});" />
+          ${dots}
+        `;
+      })
+      .join('');
+
+    const legendHtml = items
+      .map(
+        (comp, idx) => `
+        <span class="legend-item">
+          <span class="legend-swatch" style="background:${SERIES_COLORS[idx].stroke}; box-shadow:0 0 8px ${SERIES_COLORS[idx].stroke};"></span>
+          <span>${escapeHtml(comp.name)}</span>
+        </span>
+      `
+      )
+      .join('');
+
+    return `
+      <div class="radar-wrap">
+        <svg class="radar-svg" viewBox="0 0 300 300" role="img" aria-label="Multi-axis telemetry radar chart">
+          ${ringsSvg}
+          ${spokesSvg}
+          ${seriesSvg}
+        </svg>
+        <div class="radar-legend">${legendHtml}</div>
+      </div>
+    `;
+  };
+
+  // Build Benchmark Bars HTML
+  const buildBenchmarksHtml = (items, catInfo) => {
+    return catInfo.benchmarks
+      .map((bench) => {
+        const rows = items
+          .map((comp, idx) => {
+            const raw = comp.benchmarks[bench.key] ?? 0;
+            const pct = Math.min(100, Math.max(4, (raw / bench.max) * 100));
+            const color = SERIES_COLORS[idx % SERIES_COLORS.length];
+            const displayVal = `${Number(raw).toLocaleString('en-US')} ${bench.unit}`;
+            return `
+            <div class="bench-row">
+              <span class="bench-name" title="${escapeHtml(comp.name)}">${escapeHtml(comp.name)}</span>
+              <div class="bench-track">
+                <div class="bench-fill" style="width:${pct.toFixed(1)}%; background: linear-gradient(90deg, ${color.stroke}99, ${color.stroke}); box-shadow: 0 0 12px ${color.glow};"></div>
+              </div>
+              <span class="bench-val">${escapeHtml(displayVal)}</span>
+            </div>
+          `;
+          })
+          .join('');
+
+        return `
+          <div class="bench-group">
+            <div class="bench-group-header">
+              <span>${escapeHtml(bench.label)}</span>
+              <span>MAX ${Number(bench.max).toLocaleString('en-US')} ${escapeHtml(bench.unit)}</span>
+            </div>
+            ${rows}
+          </div>
+        `;
+      })
+      .join('');
+  };
+
+  // Build Smart Verdict Cards
+  const buildVerdictsHtml = (items) => {
+    const perfKing = [...items].sort((a, b) => b.scores.performance - a.scores.performance)[0];
+    const valueKing = [...items].sort((a, b) => b.scores.value - a.scores.value)[0];
+    const effKing = [...items].sort((a, b) => b.scores.efficiency - a.scores.efficiency)[0];
+
+    return `
+      <div class="verdict-grid">
+        <div class="verdict-card">
+          <span class="verdict-kicker">⚡ Performance Leader</span>
+          <span class="verdict-winner">${escapeHtml(perfKing.name)}</span>
+          <span class="verdict-detail">Performance Index ${perfKing.scores.performance}/100 · Overall ${perfKing.scores.overall}/100</span>
+        </div>
+        <div class="verdict-card">
+          <span class="verdict-kicker">💎 Best Price-to-Performance</span>
+          <span class="verdict-winner">${escapeHtml(valueKing.name)}</span>
+          <span class="verdict-detail">Value Score ${valueKing.scores.value}/100 at ${formatCurrency(valueKing.price)}</span>
+        </div>
+        <div class="verdict-card">
+          <span class="verdict-kicker">🔋 Efficiency Champion</span>
+          <span class="verdict-winner">${escapeHtml(effKing.name)}</span>
+          <span class="verdict-detail">Efficiency Index ${effKing.scores.efficiency}/100 · Balanced thermals</span>
+        </div>
+      </div>
+    `;
+  };
+
+  // Populate "+ Add Component" dropdown in Arena
+  const renderArenaAddSelect = (items) => {
+    const activeCat = items.length > 0 ? items[0].category : null;
+    const candidates = COMPONENTS.filter((c) => {
+      if (state.compareIds.includes(c.id)) return false;
+      if (activeCat && c.category !== activeCat) return false;
+      return true;
+    });
+
+    if (items.length >= MAX_COMPARE) {
+      els.arenaAddSelect.disabled = true;
+      els.arenaAddSelect.innerHTML = `<option value="">Max 4 Selected</option>`;
+      return;
+    }
+
+    els.arenaAddSelect.disabled = false;
+    const label = activeCat ? `+ Add ${CATEGORIES[activeCat].label.replace(/s$/, '')}...` : '+ Add Component...';
+    els.arenaAddSelect.innerHTML =
+      `<option value="">${escapeHtml(label)}</option>` +
+      candidates
+        .map(
+          (c) =>
+            `<option value="${c.id}">${escapeHtml(c.brand)} ${escapeHtml(c.name)} (${formatCurrency(c.price)})</option>`
+        )
+        .join('');
+  };
+
+  // Render Comparison Arena
+  const renderArena = () => {
+    const items = state.compareIds.map(getById).filter(Boolean);
+    renderArenaAddSelect(items);
+
+    if (items.length === 0) {
+      els.arenaSubtitle.textContent = 'Select 2 to 4 components from the catalog or load a Quick Matchup preset.';
+      els.arenaContent.innerHTML = `
+        <div class="empty-state hud-frame">
+          <h3>Comparison Arena is Empty</h3>
+          <p>Click <strong>+ Compare</strong> on any component in the catalog above, or launch a curated showdown below.</p>
+          <div style="display:flex; gap:0.7rem; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="btn-neon btn-sm" data-quick-preset="gpu-titan-clash">Load GPU Showdown</button>
+            <button type="button" class="btn-outline btn-sm" data-quick-preset="cpu-gaming-crown">Load CPU Showdown</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const catInfo = CATEGORIES[items[0].category];
+    if (!state.baselineId || !state.compareIds.includes(state.baselineId)) {
+      state.baselineId = items[0].id;
+    }
+    const baseline = getById(state.baselineId) || items[0];
+
+    els.arenaSubtitle.textContent = `Comparing ${items.length} ${catInfo.fullName} · Baseline: ${baseline.name}`;
+
+    const scoreRows = [
+      { key: 'overall', label: 'Overall Score', type: 'score', higherIsBetter: true },
+      { key: 'performance', label: 'Performance Index', type: 'score', higherIsBetter: true },
+      { key: 'efficiency', label: 'Efficiency Index', type: 'score', higherIsBetter: true },
+      { key: 'value', label: 'Value Index', type: 'score', higherIsBetter: true }
+    ];
+
+    const allRows = [...scoreRows, ...catInfo.specSchema];
+
+    const tableRowsHtml = allRows
+      .map((row) => {
+        const values = items.map((c) => (row.type === 'score' ? c.scores[row.key] : c.specs[row.key]));
+
+        if (state.diffOnly && items.length > 1) {
+          const allSame = values.every((v) => String(v) === String(values[0]));
+          if (allSame) return '';
+        }
+
+        let bestVal = null;
+        if (items.length > 1 && (row.type === 'number' || row.type === 'currency' || row.type === 'score')) {
+          const nums = values.filter((v) => typeof v === 'number');
+          if (nums.length > 1) {
+            const minV = Math.min(...nums);
+            const maxV = Math.max(...nums);
+            if (minV !== maxV) {
+              bestVal = row.higherIsBetter ? maxV : minV;
+            }
+          }
+        }
+
+        const baseVal = row.type === 'score' ? baseline.scores[row.key] : baseline.specs[row.key];
+
+        const cellsHtml = items
+          .map((comp) => {
+            const val = row.type === 'score' ? comp.scores[row.key] : comp.specs[row.key];
+            const isWinner = bestVal !== null && val === bestVal;
+            const displayStr = row.type === 'score' ? `${val} / 100` : formatSpecValue(val, row);
+
+            let deltaHtml = '';
+            if (
+              items.length > 1 &&
+              comp.id !== baseline.id &&
+              typeof val === 'number' &&
+              typeof baseVal === 'number' &&
+              baseVal !== 0
+            ) {
+              const diff = val - baseVal;
+              if (diff !== 0) {
+                const isBetter = row.higherIsBetter ? diff > 0 : diff < 0;
+                const cls = isBetter ? 'delta-pos' : 'delta-neg';
+                let text = '';
+                if (row.type === 'currency') {
+                  text = `${diff > 0 ? '+' : '-'}$${Math.abs(diff).toLocaleString('en-US')}`;
+                } else {
+                  const pct = (diff / baseVal) * 100;
+                  text = `${pct > 0 ? '+' : ''}${pct.toFixed(1)}%`;
+                }
+                deltaHtml = `<span class="delta-pill ${cls}">${text}</span>`;
+              }
+            }
+
+            return `
+              <td class="${isWinner ? 'cell-winner' : ''}">
+                <div class="cell-val">
+                  <span>${escapeHtml(displayStr)}</span>
+                  ${isWinner ? '<span class="win-tag">BEST</span>' : ''}
+                  ${deltaHtml}
+                </div>
+              </td>
+            `;
+          })
+          .join('');
+
+        return `
+          <tr>
+            <td>${escapeHtml(row.label)}</td>
+            ${cellsHtml}
+          </tr>
+        `;
+      })
+      .join('');
+
+    const colHeadersHtml = items
+      .map((comp, idx) => {
+        const color = SERIES_COLORS[idx % SERIES_COLORS.length];
+        const isBase = comp.id === baseline.id;
+        return `
+          <th>
+            <div class="col-header-card">
+              <div class="col-top-bar">
+                <span class="mono-label">
+                  <span class="col-series-dot" style="background:${color.stroke}; box-shadow:0 0 8px ${color.stroke};"></span>
+                  ${escapeHtml(comp.brand)}
+                </span>
+                <button type="button" class="col-remove-btn" data-remove-id="${comp.id}" title="Remove from comparison">&times;</button>
+              </div>
+              <div class="col-thumb" data-action="detail" data-id="${comp.id}">
+                <img src="${escapeHtml(comp.image)}" alt="${escapeHtml(comp.name)}" loading="lazy" />
+              </div>
+              <div class="col-comp-name" data-action="detail" data-id="${comp.id}">${escapeHtml(comp.name)}</div>
+              <button type="button" class="col-baseline-btn ${isBase ? 'is-baseline' : ''}" data-baseline-id="${comp.id}">
+                ${isBase ? '★ Baseline' : 'Set Baseline'}
+              </button>
+            </div>
+          </th>
+        `;
+      })
+      .join('');
+
+    els.arenaContent.innerHTML = `
+      ${items.length >= 2 ? buildVerdictsHtml(items) : ''}
+      ${items.length >= 2 ? buildVersusReasonsHtml(items, catInfo) : ''}
+
+      <div class="analytics-grid">
+        <div class="analytics-card hud-frame">
+          <h3 class="analytics-title">Multi-Axis Telemetry Radar</h3>
+          <p class="analytics-sub">Normalized 0–100 comparison across five core hardware dimensions.</p>
+          ${buildRadarChart(items)}
+        </div>
+
+        <div class="analytics-card hud-frame">
+          <h3 class="analytics-title">${escapeHtml(catInfo.fullName)} Benchmarks</h3>
+          <p class="analytics-sub">Synthetic &amp; real-world workload indices for ${escapeHtml(catInfo.unitLabel)}s.</p>
+          ${buildBenchmarksHtml(items, catInfo)}
+        </div>
+      </div>
+
+      <div class="matrix-wrap hud-frame">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>Specification</th>
+              ${colHeadersHtml}
+            </tr>
+          </thead>
+          <tbody>
+            ${tableRowsHtml || '<tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--text-secondary);">All compared specifications are identical. Disable "Diffs Only" to view all rows.</td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    `;
+  };
+
+  // =========================================================================
+  // PC BUILDER ("RIG ARCHITECT") ENGINE
+  // =========================================================================
+  const evaluateBuild = () => {
+    const parts = {};
+    let equippedCount = 0;
+    let totalPrice = 0;
+
+    BUILD_SLOT_ORDER.forEach((slot) => {
+      const comp = state.build[slot] ? getById(state.build[slot]) : null;
+      parts[slot] = comp;
+      if (comp) {
+        equippedCount++;
+        totalPrice += comp.price;
+      }
+    });
+
+    // Power Estimation: CPU TDP + GPU TDP + Platform overhead (Mobo, RAM, NVMe, Fans)
+    const cpuTdp = parts.cpu ? parts.cpu.specs.tdp : 0;
+    const gpuTdp = parts.gpu ? parts.gpu.specs.tdp : 0;
+    const platformWatts = (parts.motherboard ? 55 : 0) + (parts.ram ? 15 : 0) + (parts.storage ? 10 : 0) + (equippedCount > 0 ? 25 : 0);
+    const estWatts = cpuTdp + gpuTdp + platformWatts;
+    const recommendedPsu = Math.ceil((estWatts * 1.25) / 50) * 50;
+    const psuWatts = parts.psu ? parts.psu.specs.wattage : 0;
+
+    const diagnostics = [];
+    const slotErrors = new Set();
+
+    // 1. Socket Compatibility
+    if (parts.cpu && parts.motherboard) {
+      if (parts.cpu.specs.socket === parts.motherboard.specs.socket) {
+        diagnostics.push({
+          level: 'pass',
+          text: `Socket Match: ${parts.cpu.specs.socket} CPU & ${parts.motherboard.specs.chipset} motherboard are 100% compatible.`
+        });
+      } else {
+        slotErrors.add('cpu');
+        slotErrors.add('motherboard');
+        diagnostics.push({
+          level: 'error',
+          text: `Socket Mismatch: ${parts.cpu.name} (${parts.cpu.specs.socket}) will NOT fit ${parts.motherboard.name} (${parts.motherboard.specs.socket}).`
+        });
+      }
+    } else {
+      diagnostics.push({
+        level: 'warn',
+        text: 'Select both a CPU and Motherboard to verify socket compatibility.'
+      });
+    }
+
+    // 2. RAM Speed Compatibility
+    if (parts.ram && parts.motherboard) {
+      if (parts.ram.specs.speed <= parts.motherboard.specs.maxRamSpeed) {
+        diagnostics.push({
+          level: 'pass',
+          text: `Memory Verified: DDR5-${parts.ram.specs.speed} is within board ceiling (${parts.motherboard.specs.maxRamSpeed} MT/s).`
+        });
+      } else {
+        slotErrors.add('ram');
+        diagnostics.push({
+          level: 'warn',
+          text: `RAM Over Spec: ${parts.ram.specs.speed} MT/s exceeds ${parts.motherboard.name} rated ${parts.motherboard.specs.maxRamSpeed} MT/s.`
+        });
+      }
+    }
+
+    // 3. PSU Headroom Check
+    let psuStatus = 'ok';
+    if (parts.psu && estWatts > 0) {
+      const loadRatio = estWatts / psuWatts;
+      if (psuWatts < estWatts) {
+        psuStatus = 'danger';
+        slotErrors.add('psu');
+        diagnostics.push({
+          level: 'error',
+          text: `Insufficient Power: Estimated peak load (${estWatts}W) exceeds ${psuWatts}W PSU! Recommend ≥ ${recommendedPsu}W.`
+        });
+      } else if (loadRatio > 0.8) {
+        psuStatus = 'warn';
+        diagnostics.push({
+          level: 'warn',
+          text: `Tight PSU Headroom: ${Math.round(loadRatio * 100)}% peak load (${estWatts}W / ${psuWatts}W). Consider ≥ ${recommendedPsu}W for quieter transients.`
+        });
+      } else {
+        diagnostics.push({
+          level: 'pass',
+          text: `PSU Headroom Optimal: ${estWatts}W est. peak on ${psuWatts}W unit (${Math.round(loadRatio * 100)}% load).`
+        });
+      }
+    } else if (estWatts > 0) {
+      diagnostics.push({
+        level: 'warn',
+        text: `No PSU selected — estimated peak draw is ~${estWatts}W (recommend ≥ ${recommendedPsu}W).`
+      });
+    }
+
+    // 4. CPU / GPU Bottleneck Balance
+    if (parts.cpu && parts.gpu) {
+      const cpuPerf = parts.cpu.benchmarks.gaming;
+      const gpuPerf = parts.gpu.benchmarks.gaming4k;
+      const gap = gpuPerf - cpuPerf;
+      if (gap > 20) {
+        diagnostics.push({
+          level: 'warn',
+          text: `CPU Bottleneck Risk at 1080p: ${parts.gpu.name} outpaces ${parts.cpu.name}. Ideal at 4K or upgrade CPU.`
+        });
+      } else if (gap < -28) {
+        diagnostics.push({
+          level: 'warn',
+          text: `GPU-Bound Build: ${parts.cpu.name} has huge headroom over ${parts.gpu.name}. Great for CPU-heavy work; GPU upgrade will boost 4K FPS.`
+        });
+      } else {
+        diagnostics.push({
+          level: 'pass',
+          text: `Balanced Pairing: ${parts.cpu.name} & ${parts.gpu.name} are well-matched with minimal bottleneck.`
+        });
+      }
+    }
+
+    // Overall Rig Score & Gaming Tiers
+    const equippedParts = Object.values(parts).filter(Boolean);
+    const rigScore = equippedParts.length
+      ? Math.round(equippedParts.reduce((sum, p) => sum + p.scores.overall, 0) / equippedParts.length)
+      : 0;
+
+    let fps1080 = '—';
+    let fps1440 = '—';
+    let fps4k = '—';
+    if (parts.gpu) {
+      const g = parts.gpu.benchmarks.gaming4k;
+      const c = parts.cpu ? parts.cpu.benchmarks.gaming : 85;
+      const eff1080 = Math.round((g * 0.55 + c * 0.45) * 2.4);
+      const eff1440 = Math.round((g * 0.78 + c * 0.22) * 1.75);
+      const eff4k = Math.round((g * 0.92 + c * 0.08) * 1.18);
+      fps1080 = `${eff1080}+ FPS`;
+      fps1440 = `${eff1440}+ FPS`;
+      fps4k = `${eff4k}+ FPS`;
+    }
+
+    return {
+      parts,
+      equippedCount,
+      totalPrice,
+      estWatts,
+      psuWatts,
+      recommendedPsu,
+      psuStatus,
+      diagnostics,
+      slotErrors,
+      rigScore,
+      fps1080,
+      fps1440,
+      fps4k
+    };
+  };
+
+  const renderBuildPresets = () => {
+    els.buildPresetsGrid.innerHTML = BUILD_PRESETS.map((preset) => {
+      const price = BUILD_SLOT_ORDER.reduce((sum, s) => {
+        const comp = getById(preset.parts[s]);
+        return sum + (comp ? comp.price : 0);
+      }, 0);
+      return `
+        <button type="button" class="preset-btn" data-preset-id="${preset.id}">
+          <span class="preset-name">${escapeHtml(preset.name)}</span>
+          <span class="preset-tag">${escapeHtml(preset.tagline)}</span>
+          <span class="preset-price">Est. ${formatCurrency(price)} · Load Preset →</span>
+        </button>
+      `;
+    }).join('');
+  };
+
+  const renderBuilder = () => {
+    const evalData = evaluateBuild();
+    els.navBuildCount.textContent = `${evalData.equippedCount}/6`;
+
+    // Render 6 Hardware Slots
+    els.builderSlots.innerHTML = BUILD_SLOT_ORDER.map((slot) => {
+      const cat = CATEGORIES[slot];
+      const selected = evalData.parts[slot];
+      const hasErr = evalData.slotErrors.has(slot);
+      const options = COMPONENTS.filter((c) => c.category === slot);
+
+      let metaStr = 'Select a component';
+      if (selected) {
+        if (slot === 'cpu') metaStr = `${selected.specs.socket} · ${selected.specs.cores}C/${selected.specs.threads}T · ${selected.specs.tdp}W`;
+        else if (slot === 'gpu') metaStr = `${selected.specs.vram}GB ${selected.specs.memoryType} · ${selected.specs.tdp}W TDP`;
+        else if (slot === 'motherboard') metaStr = `${selected.specs.socket} · ${selected.specs.chipset} · Max ${selected.specs.maxRamSpeed} MT/s`;
+        else if (slot === 'ram') metaStr = `${selected.specs.capacity}GB · ${selected.specs.speed} MT/s CL${selected.specs.casLatency}`;
+        else if (slot === 'storage') metaStr = `${selected.specs.capacity}TB · ${selected.specs.interface} · ${selected.specs.seqRead.toLocaleString()} MB/s`;
+        else if (slot === 'psu') metaStr = `${selected.specs.wattage}W · ${selected.specs.efficiencyRating} · ${selected.specs.atxStandard}`;
+      }
+
+      return `
+        <div class="build-slot ${selected ? 'filled' : ''} ${hasErr ? 'slot-error' : ''}">
+          <div class="slot-thumb">
+            ${
+              selected
+                ? `<img src="${escapeHtml(selected.image)}" alt="${escapeHtml(selected.name)}" loading="lazy" />`
+                : CATEGORY_ICONS[slot]
+            }
+          </div>
+
+          <div class="slot-body">
+            <div class="slot-top">
+              <span class="slot-category-lbl">${escapeHtml(cat.fullName)}</span>
+              <span class="slot-meta">${escapeHtml(metaStr)}</span>
+            </div>
+            <select class="cyber-select slot-select" data-build-slot="${slot}" aria-label="Select ${escapeHtml(cat.fullName)}">
+              <option value="">— Choose ${escapeHtml(cat.fullName)} —</option>
+              ${options
+                .map(
+                  (c) =>
+                    `<option value="${c.id}" ${selected && selected.id === c.id ? 'selected' : ''}>${escapeHtml(c.brand)} ${escapeHtml(c.name)} (${formatCurrency(c.price)})</option>`
+                )
+                .join('')}
+            </select>
+          </div>
+
+          <div class="slot-right">
+            <span class="slot-price">${selected ? formatCurrency(selected.price) : '$0'}</span>
+            ${
+              selected
+                ? `<button type="button" class="btn-ghost btn-sm" data-clear-slot="${slot}" title="Clear slot">Remove</button>`
+                : ''
+            }
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    // Wattage Gauge Percentage
+    const gaugeDenom = evalData.psuWatts > 0 ? evalData.psuWatts : Math.max(850, evalData.recommendedPsu);
+    const gaugePct = Math.min(100, Math.round((evalData.estWatts / gaugeDenom) * 100));
+    const gaugeClass =
+      evalData.psuStatus === 'danger'
+        ? 'gauge-danger'
+        : evalData.psuStatus === 'warn'
+        ? 'gauge-warn'
+        : 'gauge-ok';
+
+    // Render Live Telemetry Sidebar
+    els.builderTelemetry.innerHTML = `
+      <div class="rig-total-box">
+        <div>
+          <span class="mono-label">ESTIMATED RIG TOTAL</span>
+          <div class="rig-total-price">${formatCurrency(evalData.totalPrice)}</div>
+        </div>
+        <div class="rig-score-badge">
+          <span class="mono-label">RIG SCORE</span>
+          <div class="rig-score-num">${evalData.rigScore} / 100</div>
+        </div>
+      </div>
+
+      <div class="gauge-block">
+        <div class="gauge-head">
+          <span>PEAK POWER DRAW</span>
+          <span class="mono-cyan">${evalData.estWatts}W / ${evalData.psuWatts ? `${evalData.psuWatts}W PSU` : 'No PSU'}</span>
+        </div>
+        <div class="gauge-track">
+          <div class="gauge-fill ${gaugeClass}" style="width:${gaugePct}%;"></div>
+        </div>
+        <div class="gauge-head" style="font-size:0.68rem;">
+          <span>Completion: ${evalData.equippedCount} / 6 Slots</span>
+          <span>Rec. PSU: ≥ ${evalData.recommendedPsu}W</span>
+        </div>
+      </div>
+
+      <div>
+        <span class="mono-label" style="display:block; margin-bottom:0.5rem;">EST. GAMING TELEMETRY (HIGH/ULTRA)</span>
+        <div class="tier-chips">
+          <div class="tier-chip">
+            <span class="tier-chip-res">1080P</span>
+            <span class="tier-chip-fps">${evalData.fps1080}</span>
+          </div>
+          <div class="tier-chip">
+            <span class="tier-chip-res">1440P</span>
+            <span class="tier-chip-fps">${evalData.fps1440}</span>
+          </div>
+          <div class="tier-chip">
+            <span class="tier-chip-res">4K UHD</span>
+            <span class="tier-chip-fps">${evalData.fps4k}</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <span class="mono-label" style="display:block; margin-bottom:0.55rem;">COMPATIBILITY DIAGNOSTICS</span>
+        <ul class="diag-list">
+          ${evalData.diagnostics
+            .map((d) => {
+              const icon = d.level === 'pass' ? '✓' : d.level === 'warn' ? '⚠' : '✕';
+              return `<li class="diag-item diag-${d.level}"><span>${icon}</span><span>${escapeHtml(d.text)}</span></li>`;
+            })
+            .join('')}
+        </ul>
+      </div>
+    `;
+  };
+
+  // Copy Build Report
+  const copyBuildReport = async () => {
+    const evalData = evaluateBuild();
+    if (evalData.equippedCount === 0) {
+      showToast('Add at least one component to the PC Builder first.', 'warn');
+      return;
+    }
+    const lines = [
+      '# PC-COMPARE // Rig Architect Build List',
+      '',
+      ...BUILD_SLOT_ORDER.map((slot) => {
+        const comp = evalData.parts[slot];
+        return `- **${CATEGORIES[slot].fullName}:** ${comp ? `${comp.brand} ${comp.name} (${formatCurrency(comp.price)})` : '_Empty_'}`;
+      }),
+      '',
+      `**Total Price:** ${formatCurrency(evalData.totalPrice)}`,
+      `**Estimated Peak Wattage:** ${evalData.estWatts}W (Recommended PSU: ≥ ${evalData.recommendedPsu}W)`,
+      `**Overall Rig Score:** ${evalData.rigScore}/100`
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      showToast('PC Build list copied to clipboard!');
+    } catch {
+      showToast('Clipboard access unavailable in this browser context.', 'warn');
+    }
+  };
+
+  // Component Detail Modal (with Hero Image + Add to Build)
+  const openModal = (id) => {
+    const comp = getById(id);
+    if (!comp) return;
+    state.modalComponentId = id;
+
+    const catInfo = CATEGORIES[comp.category];
+    const isSelected = state.compareIds.includes(comp.id);
+    const isInBuild = state.build[comp.category] === comp.id;
+
+    els.modalBody.innerHTML = `
+      <div class="modal-hero-img">
+        <img src="${escapeHtml(comp.image)}" alt="${escapeHtml(comp.brand + ' ' + comp.name)}" />
+      </div>
+
+      <div class="modal-head">
+        <div>
+          <div class="comp-badges" style="margin-bottom:0.35rem;">
+            <span class="badge-cat">${escapeHtml(catInfo.fullName)}</span>
+            <span class="badge-tier">${escapeHtml(comp.tier)}</span>
+            <span class="badge-cat">${comp.year}</span>
+          </div>
+          <h2 class="modal-title" id="modal-title">${escapeHtml(comp.brand)} ${escapeHtml(comp.name)}</h2>
+        </div>
+      </div>
+
+      <div class="modal-scores-row">
+        <div class="modal-score-box"><div class="modal-score-num">${comp.scores.overall}</div><div class="modal-score-lbl">Overall</div></div>
+        <div class="modal-score-box"><div class="modal-score-num">${comp.scores.performance}</div><div class="modal-score-lbl">Perf</div></div>
+        <div class="modal-score-box"><div class="modal-score-num">${comp.scores.efficiency}</div><div class="modal-score-lbl">Efficiency</div></div>
+        <div class="modal-score-box"><div class="modal-score-num">${comp.scores.value}</div><div class="modal-score-lbl">Value</div></div>
+        <div class="modal-score-box"><div class="modal-score-num">${comp.scores.features}</div><div class="modal-score-lbl">Features</div></div>
+      </div>
+
+      <ul class="modal-highlights">
+        ${comp.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
+      </ul>
+
+      <div class="modal-specs-grid">
+        ${catInfo.specSchema
+          .map(
+            (s) => `
+          <div class="modal-spec-item">
+            <span class="modal-spec-k">${escapeHtml(s.label)}</span>
+            <span class="modal-spec-v">${escapeHtml(formatSpecValue(comp.specs[s.key], s))}</span>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+
+      <div class="modal-footer">
+        <div>
+          <span class="mono-label">STREET RANGE: ${escapeHtml(comp.streetRange || formatCurrency(comp.price))} · MSRP ${formatCurrency(comp.msrp || comp.price)}</span>
+          <div style="display:flex; align-items:center; gap:0.6rem; margin-top:0.2rem;">
+            <div class="comp-price" style="font-size:1.35rem; color:var(--neon-cyan);">${formatCurrency(comp.price)}</div>
+            ${getPriceDeltaBadge(comp)}
+          </div>
+        </div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <button type="button" class="btn-outline btn-sm" id="modal-build-btn" data-id="${comp.id}">
+            ${isInBuild ? '✓ Equipped in Rig' : '+ Equip in PC Builder'}
+          </button>
+          <button type="button" class="${isSelected ? 'btn-outline' : 'btn-neon'} btn-sm" id="modal-compare-btn" data-id="${comp.id}">
+            ${isSelected ? '✓ Remove Compare' : '+ Add to Compare'}
+          </button>
+        </div>
+      </div>
+    `;
+
+    els.detailModal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeModal = () => {
+    state.modalComponentId = null;
+    els.detailModal.classList.add('hidden');
+    document.body.style.overflow = '';
+  };
+
+  // Copy Markdown Comparison Report
+  const copyComparisonReport = async () => {
+    const items = state.compareIds.map(getById).filter(Boolean);
+    if (items.length === 0) {
+      showToast('Add at least one component to copy a report.', 'warn');
+      return;
+    }
+    const catInfo = CATEGORIES[items[0].category];
+    const lines = [
+      `# PC-COMPARE Telemetry Report (${catInfo.fullName})`,
+      '',
+      `Comparing: ${items.map((c) => `${c.brand} ${c.name} (${formatCurrency(c.price)})`).join(' vs ')}`,
+      '',
+      '| Metric | ' + items.map((c) => c.name).join(' | ') + ' |',
+      '| --- | ' + items.map(() => '---').join(' | ') + ' |',
+      '| Overall Score | ' + items.map((c) => `${c.scores.overall}/100`).join(' | ') + ' |',
+      ...catInfo.specSchema.map(
+        (s) =>
+          `| ${s.label} | ` +
+          items.map((c) => formatSpecValue(c.specs[s.key], s)).join(' | ') +
+          ' |'
+      )
+    ];
+
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      showToast('Comparison report copied to clipboard!');
+    } catch {
+      showToast('Clipboard access unavailable in this browser context.', 'warn');
+    }
+  };
+
+  // Master Render
+  const renderAll = () => {
+    syncHash();
+    renderCategoryTabs();
+    renderBrandOptions();
+    renderCatalog();
+    renderDock();
+    renderArena();
+    renderBuilder();
+  };
+
+  // Event Listeners
+  const bindEvents = () => {
+    // Quick Matchups
+    els.matchupsGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-matchup-id]');
+      if (!btn) return;
+      const matchup = QUICK_MATCHUPS.find((m) => m.id === btn.dataset.matchupId);
+      if (matchup) loadMatchup(matchup);
+    });
+
+    // Category Tabs
+    els.categoryTabs.addEventListener('click', (e) => {
+      const tab = e.target.closest('[data-cat]');
+      if (!tab) return;
+      state.activeCategory = tab.dataset.cat;
+      renderCategoryTabs();
+      renderBrandOptions();
+      renderCatalog();
+    });
+
+    // Search, Brand, Sort, Reset
+    els.searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderCatalog();
+    });
+
+    els.brandFilter.addEventListener('change', (e) => {
+      state.brandFilter = e.target.value;
+      renderCatalog();
+    });
+
+    els.sortSelect.addEventListener('change', (e) => {
+      state.sortBy = e.target.value;
+      renderCatalog();
+    });
+
+    const resetFilters = () => {
+      state.activeCategory = 'all';
+      state.searchQuery = '';
+      state.brandFilter = 'all';
+      state.sortBy = 'overall-desc';
+      els.searchInput.value = '';
+      els.sortSelect.value = 'overall-desc';
+      renderCategoryTabs();
+      renderBrandOptions();
+      renderCatalog();
+    };
+
+    els.btnResetFilters.addEventListener('click', resetFilters);
+
+    els.btnQuickSearch.addEventListener('click', () => {
+      els.searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => els.searchInput.focus(), 250);
+    });
+
+    // Catalog Grid Clicks (Compare / Build / Detail / Inline Reset)
+    els.componentsGrid.addEventListener('click', (e) => {
+      if (e.target.id === 'inline-reset-filters') {
+        resetFilters();
+        return;
+      }
+      const actionEl = e.target.closest('[data-action]');
+      if (!actionEl) return;
+      const { action, id } = actionEl.dataset;
+      if (action === 'compare') toggleCompare(id);
+      if (action === 'detail') openModal(id);
+      if (action === 'build') {
+        const comp = getById(id);
+        if (comp) {
+          const alreadyIn = state.build[comp.category] === comp.id;
+          setBuildPart(comp.category, alreadyIn ? null : comp.id);
+        }
+      }
+    });
+
+    // Arena Controls
+    els.arenaAddSelect.addEventListener('change', (e) => {
+      const id = e.target.value;
+      if (!id) return;
+      toggleCompare(id);
+      e.target.value = '';
+    });
+
+    els.toggleDiffOnly.addEventListener('change', (e) => {
+      state.diffOnly = e.target.checked;
+      renderArena();
+    });
+
+    els.btnCopySummary.addEventListener('click', copyComparisonReport);
+    els.btnClearCompare.addEventListener('click', clearComparison);
+    els.dockClearBtn.addEventListener('click', clearComparison);
+
+    // Arena Content Delegated Clicks
+    els.arenaContent.addEventListener('click', (e) => {
+      const presetBtn = e.target.closest('[data-quick-preset]');
+      if (presetBtn) {
+        const m = QUICK_MATCHUPS.find((q) => q.id === presetBtn.dataset.quickPreset);
+        if (m) loadMatchup(m);
+        return;
+      }
+      const removeBtn = e.target.closest('[data-remove-id]');
+      if (removeBtn) {
+        toggleCompare(removeBtn.dataset.removeId);
+        return;
+      }
+      const baseBtn = e.target.closest('[data-baseline-id]');
+      if (baseBtn) {
+        setBaseline(baseBtn.dataset.baselineId);
+        return;
+      }
+      const detailEl = e.target.closest('[data-action="detail"]');
+      if (detailEl) {
+        openModal(detailEl.dataset.id);
+      }
+    });
+
+    // PC Builder Events
+    els.buildPresetsGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-preset-id]');
+      if (!btn) return;
+      const preset = BUILD_PRESETS.find((p) => p.id === btn.dataset.presetId);
+      if (preset) loadBuildPreset(preset);
+    });
+
+    els.builderSlots.addEventListener('change', (e) => {
+      const select = e.target.closest('[data-build-slot]');
+      if (!select) return;
+      setBuildPart(select.dataset.buildSlot, select.value || null);
+    });
+
+    els.builderSlots.addEventListener('click', (e) => {
+      const clearBtn = e.target.closest('[data-clear-slot]');
+      if (clearBtn) setBuildPart(clearBtn.dataset.clearSlot, null);
+    });
+
+    els.btnCopyBuild.addEventListener('click', copyBuildReport);
+    els.btnClearBuild.addEventListener('click', clearBuild);
+
+    // Dock Remove Chips
+    els.dockItems.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-remove-id]');
+      if (btn) toggleCompare(btn.dataset.removeId);
+    });
+
+    // Modal Events
+    els.modalClose.addEventListener('click', closeModal);
+    els.detailModal.addEventListener('click', (e) => {
+      if (e.target === els.detailModal) closeModal();
+      const cmpBtn = e.target.closest('#modal-compare-btn');
+      if (cmpBtn) {
+        toggleCompare(cmpBtn.dataset.id);
+        openModal(cmpBtn.dataset.id);
+        return;
+      }
+      const buildBtn = e.target.closest('#modal-build-btn');
+      if (buildBtn) {
+        const comp = getById(buildBtn.dataset.id);
+        if (comp) {
+          const alreadyIn = state.build[comp.category] === comp.id;
+          setBuildPart(comp.category, alreadyIn ? null : comp.id);
+          openModal(comp.id);
+        }
+      }
+    });
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.modalComponentId) {
+        closeModal();
+      } else if (
+        e.key === '/' &&
+        document.activeElement.tagName !== 'INPUT' &&
+        document.activeElement.tagName !== 'TEXTAREA' &&
+        document.activeElement.tagName !== 'SELECT'
+      ) {
+        e.preventDefault();
+        els.searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        els.searchInput.focus();
+      }
+    });
+  };
+
+  // Subtle Futuristic Blue Particle Network Background
+  const initParticles = () => {
+    const canvas = document.getElementById('bg-particles');
+    if (!canvas) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let particles = [];
+
+    const resize = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.min(52, Math.floor((width * height) / 32000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.32,
+        vy: (Math.random() - 0.5) * 0.32,
+        r: Math.random() * 1.8 + 0.8
+      }));
+    };
+
+    const tick = () => {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0, 240, 255, 0.55)';
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 135) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(0, 175, 255, ${(1 - dist / 135) * 0.16})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(tick);
+    };
+
+    resize();
+    window.addEventListener('resize', resize);
+    requestAnimationFrame(tick);
+  };
+
+  // Init
+  const init = () => {
+    if (els.statTotalParts) els.statTotalParts.textContent = String(COMPONENTS.length);
+    loadFromHash();
+    loadBuildFromStorage();
+    renderMatchups();
+    renderBuildPresets();
+    bindEvents();
+    renderAll();
+    initParticles();
+  };
+
+  init();
+})();
+
+  </script>
+</body>
+</html>
