@@ -2485,6 +2485,211 @@ button, input, select {
   }
 }
 
+/* ==========================================================================
+   Rig Architect AI Assistant Panel
+   ========================================================================== */
+.builder-ai-panel {
+  margin-top: 1.5rem;
+  padding: 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ai-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ai-panel-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ai-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(0, 136, 255, 0.22));
+  border: 1px solid var(--border-glow);
+  color: var(--neon-cyan);
+  box-shadow: var(--glow-sm);
+  flex-shrink: 0;
+}
+
+.ai-panel-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+}
+
+.ai-panel-sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.ai-quick-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ai-chip-btn {
+  padding: 0.38rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(0, 136, 255, 0.08);
+  color: var(--neon-ice);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.ai-chip-btn:hover {
+  border-color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.16);
+  color: var(--text-primary);
+  box-shadow: var(--glow-sm);
+}
+
+.ai-messages {
+  max-height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding-right: 0.25rem;
+}
+
+.ai-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-width: 92%;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.94rem;
+  line-height: 1.48;
+}
+
+.ai-msg-assistant {
+  align-self: flex-start;
+  background: rgba(7, 18, 40, 0.86);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.ai-msg-user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.16), rgba(0, 136, 255, 0.22));
+  border: 1px solid var(--border-glow);
+  color: var(--text-primary);
+}
+
+.ai-msg-meta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--neon-cyan);
+}
+
+.ai-msg-user .ai-msg-meta {
+  color: var(--neon-ice);
+  text-align: right;
+}
+
+.ai-msg-list {
+  margin: 0.25rem 0 0;
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  color: var(--text-secondary);
+}
+
+.ai-msg-list strong {
+  color: var(--text-primary);
+}
+
+.ai-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.ai-action-btn {
+  padding: 0.38rem 0.72rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-glow);
+  background: rgba(0, 240, 255, 0.12);
+  color: var(--neon-cyan);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.ai-action-btn:hover {
+  background: rgba(0, 240, 255, 0.24);
+  color: #ffffff;
+  box-shadow: var(--glow-sm);
+}
+
+.ai-input-form {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.ai-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.72rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(3, 10, 26, 0.85);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 0.96rem;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.ai-input:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-sm);
+}
+
+.ai-input::placeholder {
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .ai-msg {
+    max-width: 100%;
+  }
+  .ai-input-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
 
 /* Street Price vs MSRP Delta Tags */
 .comp-price-block {
@@ -2767,6 +2972,9 @@ button, input, select {
             <p class="section-desc">Assemble your custom PC with live socket &amp; RAM compatibility checks, peak wattage headroom, and CPU/GPU bottleneck analysis.</p>
           </div>
           <div class="arena-controls">
+            <button type="button" class="btn-neon btn-sm" id="btn-focus-ai">
+              <span>AI Assistant</span>
+            </button>
             <button type="button" class="btn-outline btn-sm" id="btn-copy-build">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span>Copy Build</span>
@@ -2788,6 +2996,54 @@ button, input, select {
           <aside class="builder-telemetry hud-frame" id="builder-telemetry">
             <!-- Live Compatibility, Wattage Gauge, Bottleneck & Price Summary -->
           </aside>
+        </div>
+
+        <!-- Rig Architect AI Build Assistant -->
+        <div class="builder-ai-panel hud-frame" id="builder-ai-panel">
+          <div class="ai-panel-head">
+            <div class="ai-panel-title-wrap">
+              <div class="ai-avatar" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-1v1a3 3 0 0 1-3 3h-2a3 3 0 0 1-3-3v-1H7a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/>
+                  <circle cx="9.5" cy="12" r="1"/>
+                  <circle cx="14.5" cy="12" r="1"/>
+                </svg>
+              </div>
+              <div>
+                <div style="display:flex; align-items:center; gap:0.55rem; flex-wrap:wrap;">
+                  <h3 class="ai-panel-title">Rig Architect AI Assistant</h3>
+                  <span class="status-online" style="font-size:0.66rem;">LIVE</span>
+                </div>
+                <p class="ai-panel-sub">Ask for budget builds, compatibility fixes, bottleneck checks, or 1-click part upgrades.</p>
+              </div>
+            </div>
+            <button type="button" class="btn-ghost btn-sm" id="btn-clear-ai-chat">Clear Chat</button>
+          </div>
+
+          <div class="ai-quick-prompts" id="ai-quick-prompts">
+            <button type="button" class="ai-chip-btn" data-ai-prompt="Analyze my rig">Analyze my rig</button>
+            <button type="button" class="ai-chip-btn" data-ai-prompt="Fix compatibility issues">Fix issues</button>
+            <button type="button" class="ai-chip-btn" data-ai-prompt="Best gaming build under $2000">Best under $2,000</button>
+            <button type="button" class="ai-chip-btn" data-ai-prompt="Best 4K gaming build">Best 4K gaming rig</button>
+            <button type="button" class="ai-chip-btn" data-ai-prompt="Upgrade my GPU">Upgrade GPU</button>
+            <button type="button" class="ai-chip-btn" data-ai-prompt="Best creator and AI workstation build">Creator / AI rig</button>
+          </div>
+
+          <div class="ai-messages" id="ai-chat-messages" aria-live="polite">
+            <!-- Populated dynamically -->
+          </div>
+
+          <form class="ai-input-form" id="ai-chat-form">
+            <label for="ai-chat-input" class="sr-only">Ask Rig Architect AI</label>
+            <input
+              type="text"
+              id="ai-chat-input"
+              class="ai-input"
+              placeholder="Ask e.g. 'Build me a $2500 gaming PC', 'Why is my PSU tight?', 'Best CPU for RTX 5080'..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-neon btn-sm">Ask AI</button>
+          </form>
         </div>
       </div>
     </section>
@@ -4902,6 +5158,13 @@ const BUILD_PRESETS = [
     builderTelemetry: document.getElementById('builder-telemetry'),
     btnCopyBuild: document.getElementById('btn-copy-build'),
     btnClearBuild: document.getElementById('btn-clear-build'),
+    btnFocusAi: document.getElementById('btn-focus-ai'),
+    builderAiPanel: document.getElementById('builder-ai-panel'),
+    aiQuickPrompts: document.getElementById('ai-quick-prompts'),
+    aiChatMessages: document.getElementById('ai-chat-messages'),
+    aiChatForm: document.getElementById('ai-chat-form'),
+    aiChatInput: document.getElementById('ai-chat-input'),
+    btnClearAiChat: document.getElementById('btn-clear-ai-chat'),
     compareDock: document.getElementById('compare-dock'),
     dockCategoryTag: document.getElementById('dock-category-tag'),
     dockSlotsCount: document.getElementById('dock-slots-count'),
@@ -5103,15 +5366,19 @@ const BUILD_PRESETS = [
     }
   };
 
-  const loadBuildPreset = (preset) => {
+  const applyFullBuild = (parts, toastMsg) => {
     BUILD_SLOT_ORDER.forEach((slot) => {
-      const id = preset.parts[slot];
+      const id = parts[slot];
       state.build[slot] = id && getById(id) ? id : null;
     });
     saveBuildToStorage();
     renderCatalog();
     renderBuilder();
-    showToast(`Loaded rig preset: ${preset.name}`);
+    if (toastMsg) showToast(toastMsg);
+  };
+
+  const loadBuildPreset = (preset) => {
+    applyFullBuild(preset.parts, `Loaded rig preset: ${preset.name}`);
   };
 
   const clearBuild = () => {
@@ -5823,6 +6090,20 @@ const BUILD_PRESETS = [
   // =========================================================================
   // PC BUILDER ("RIG ARCHITECT") ENGINE
   // =========================================================================
+  const estimateWattsForParts = (parts) => {
+    const equippedCount = BUILD_SLOT_ORDER.filter((slot) => Boolean(parts[slot])).length;
+    const cpuTdp = parts.cpu ? parts.cpu.specs.tdp : 0;
+    const gpuTdp = parts.gpu ? parts.gpu.specs.tdp : 0;
+    const platformWatts =
+      (parts.motherboard ? 55 : 0) +
+      (parts.ram ? 15 : 0) +
+      (parts.storage ? 10 : 0) +
+      (equippedCount > 0 ? 25 : 0);
+    const estWatts = cpuTdp + gpuTdp + platformWatts;
+    const recommendedPsu = Math.ceil((estWatts * 1.25) / 50) * 50;
+    return { estWatts, recommendedPsu };
+  };
+
   const evaluateBuild = () => {
     const parts = {};
     let equippedCount = 0;
@@ -5838,11 +6119,7 @@ const BUILD_PRESETS = [
     });
 
     // Power Estimation: CPU TDP + GPU TDP + Platform overhead (Mobo, RAM, NVMe, Fans)
-    const cpuTdp = parts.cpu ? parts.cpu.specs.tdp : 0;
-    const gpuTdp = parts.gpu ? parts.gpu.specs.tdp : 0;
-    const platformWatts = (parts.motherboard ? 55 : 0) + (parts.ram ? 15 : 0) + (parts.storage ? 10 : 0) + (equippedCount > 0 ? 25 : 0);
-    const estWatts = cpuTdp + gpuTdp + platformWatts;
-    const recommendedPsu = Math.ceil((estWatts * 1.25) / 50) * 50;
+    const { estWatts, recommendedPsu } = estimateWattsForParts(parts);
     const psuWatts = parts.psu ? parts.psu.specs.wattage : 0;
 
     const diagnostics = [];
@@ -6259,6 +6536,498 @@ const BUILD_PRESETS = [
     }
   };
 
+  // =========================================================================
+  // RIG ARCHITECT AI ASSISTANT ENGINE
+  // =========================================================================
+  const scorePartForUseCase = (comp, useCase) => {
+    if (useCase === '4k' || useCase === 'gaming') {
+      if (comp.category === 'gpu') return (comp.benchmarks.gaming4k || comp.scores.performance) * 1.2 + comp.scores.overall * 0.3;
+      if (comp.category === 'cpu') return (comp.benchmarks.gaming || comp.scores.performance) * 1.2 + comp.scores.efficiency * 0.2;
+    } else if (useCase === 'creator' || useCase === 'ai') {
+      if (comp.category === 'cpu') return (comp.benchmarks.multiCore || comp.scores.performance) * 1.25 + comp.scores.overall * 0.25;
+      if (comp.category === 'gpu') return (comp.benchmarks.aiCompute ? comp.benchmarks.aiCompute / 35 : comp.scores.performance) * 0.6 + comp.scores.performance * 0.8;
+      if (comp.category === 'ram') return comp.specs.capacity * 0.7 + comp.scores.performance * 0.5;
+      if (comp.category === 'storage') return comp.specs.capacity * 10 + comp.scores.performance * 0.6;
+    } else if (useCase === 'efficiency') {
+      return comp.scores.efficiency * 1.1 + comp.scores.overall * 0.4;
+    } else if (useCase === 'budget') {
+      return comp.scores.value * 1.2 + comp.scores.overall * 0.3;
+    }
+    return comp.scores.overall + comp.scores.performance * 0.2;
+  };
+
+  const getSortedCandidates = (category, useCase, brandPref) => {
+    const list = COMPONENTS.filter((c) => c.category === category);
+    if (!brandPref) return [...list].sort((a, b) => scorePartForUseCase(b, useCase) - scorePartForUseCase(a, useCase));
+
+    const brandMatches = list.filter((c) => c.brand.toLowerCase().includes(brandPref));
+    const pool = brandMatches.length > 0 ? brandMatches : list;
+    return [...pool].sort((a, b) => scorePartForUseCase(b, useCase) - scorePartForUseCase(a, useCase));
+  };
+
+  const findOptimalBuild = ({ budget = null, useCase = 'balanced', brandPref = null } = {}) => {
+    const cpus = getSortedCandidates('cpu', useCase, brandPref === 'intel' || brandPref === 'amd' ? brandPref : null);
+    const gpus = getSortedCandidates('gpu', useCase, brandPref === 'nvidia' || brandPref === 'amd' || brandPref === 'intel' ? brandPref : null);
+    const mobos = getSortedCandidates('motherboard', useCase, null);
+    const rams = getSortedCandidates('ram', useCase, null);
+    const storages = getSortedCandidates('storage', useCase, null);
+    const psus = COMPONENTS.filter((c) => c.category === 'psu').sort((a, b) => a.price - b.price);
+
+    let bestOverBudget = null;
+    let bestUnderBudget = null;
+    let cheapestValid = null;
+
+    const cpuPool = budget ? [...cpus.slice(0, 6), ...[...cpus].sort((a, b) => a.price - b.price).slice(0, 4)] : cpus.slice(0, 5);
+    const gpuPool = budget ? [...gpus.slice(0, 6), ...[...gpus].sort((a, b) => a.price - b.price).slice(0, 4)] : gpus.slice(0, 5);
+    const moboPool = budget ? [...mobos.slice(0, 5), ...[...mobos].sort((a, b) => a.price - b.price).slice(0, 4)] : mobos.slice(0, 5);
+    const ramPool = budget ? [...rams.slice(0, 4), ...[...rams].sort((a, b) => a.price - b.price).slice(0, 4)] : rams.slice(0, 4);
+    const storagePool = budget ? [...storages.slice(0, 4), ...[...storages].sort((a, b) => a.price - b.price).slice(0, 3)] : storages.slice(0, 4);
+
+    const uniqueById = (arr) => Array.from(new Map(arr.map((x) => [x.id, x])).values());
+    const uCpus = uniqueById(cpuPool);
+    const uGpus = uniqueById(gpuPool);
+    const uMobos = uniqueById(moboPool);
+    const uRams = uniqueById(ramPool);
+    const uStorages = uniqueById(storagePool);
+
+    for (const cpu of uCpus) {
+      const compatMobos = uMobos.filter((m) => m.specs.socket === cpu.specs.socket);
+      for (const mobo of compatMobos) {
+        const compatRams = uRams.filter((r) => r.specs.speed <= mobo.specs.maxRamSpeed);
+        for (const ram of compatRams) {
+          for (const gpu of uGpus) {
+            for (const storage of uStorages) {
+              const parts = { cpu, gpu, motherboard: mobo, ram, storage, psu: null };
+              const { estWatts, recommendedPsu } = estimateWattsForParts(parts);
+              const psu =
+                psus.find((p) => p.specs.wattage >= recommendedPsu) ||
+                psus.find((p) => p.specs.wattage >= estWatts) ||
+                psus[psus.length - 1];
+              if (!psu || psu.specs.wattage < estWatts) continue;
+
+              const totalPrice = cpu.price + gpu.price + mobo.price + ram.price + storage.price + psu.price;
+              const score =
+                scorePartForUseCase(cpu, useCase) * 1.15 +
+                scorePartForUseCase(gpu, useCase) * 1.35 +
+                scorePartForUseCase(mobo, useCase) * 0.65 +
+                scorePartForUseCase(ram, useCase) * 0.65 +
+                scorePartForUseCase(storage, useCase) * 0.55 +
+                scorePartForUseCase(psu, useCase) * 0.5;
+
+              const candidate = {
+                parts: {
+                  cpu: cpu.id,
+                  gpu: gpu.id,
+                  motherboard: mobo.id,
+                  ram: ram.id,
+                  storage: storage.id,
+                  psu: psu.id
+                },
+                resolved: { cpu, gpu, motherboard: mobo, ram, storage, psu },
+                totalPrice,
+                estWatts,
+                score
+              };
+
+              if (!cheapestValid || totalPrice < cheapestValid.totalPrice) {
+                cheapestValid = candidate;
+              }
+              if (!bestOverBudget || score > bestOverBudget.score) {
+                bestOverBudget = candidate;
+              }
+              if (budget && totalPrice <= budget) {
+                if (!bestUnderBudget || score > bestUnderBudget.score) {
+                  bestUnderBudget = candidate;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    if (budget) {
+      return {
+        build: bestUnderBudget || cheapestValid,
+        withinBudget: Boolean(bestUnderBudget),
+        minBudget: cheapestValid ? cheapestValid.totalPrice : 0
+      };
+    }
+    return { build: bestOverBudget, withinBudget: true, minBudget: cheapestValid ? cheapestValid.totalPrice : 0 };
+  };
+
+  const findCompatiblePartForSlot = (slot, currentParts, preferHighPerf = true) => {
+    const candidates = COMPONENTS.filter((c) => c.category === slot);
+    const filtered = candidates.filter((c) => {
+      if (slot === 'cpu' && currentParts.motherboard) {
+        return c.specs.socket === currentParts.motherboard.specs.socket;
+      }
+      if (slot === 'motherboard' && currentParts.cpu) {
+        return c.specs.socket === currentParts.cpu.specs.socket;
+      }
+      if (slot === 'ram' && currentParts.motherboard) {
+        return c.specs.speed <= currentParts.motherboard.specs.maxRamSpeed;
+      }
+      if (slot === 'psu') {
+        const { recommendedPsu } = estimateWattsForParts(currentParts);
+        return c.specs.wattage >= recommendedPsu;
+      }
+      return true;
+    });
+
+    const pool = filtered.length > 0 ? filtered : candidates;
+    return [...pool].sort((a, b) =>
+      preferHighPerf
+        ? b.scores.overall - a.scores.overall || a.price - b.price
+        : b.scores.value - a.scores.value || a.price - b.price
+    );
+  };
+
+  const appendAiMessage = ({ role, text, bullets = [], actions = [] }) => {
+    if (!els.aiChatMessages) return;
+    const msgEl = document.createElement('div');
+    msgEl.className = `ai-msg ${role === 'user' ? 'ai-msg-user' : 'ai-msg-assistant'}`;
+
+    const bulletsHtml =
+      bullets.length > 0
+        ? `<ul class="ai-msg-list">${bullets.map((b) => `<li>${b}</li>`).join('')}</ul>`
+        : '';
+
+    const actionsHtml =
+      actions.length > 0
+        ? `<div class="ai-actions-row">${actions
+            .map((a) => {
+              if (a.type === 'equip') {
+                return `<button type="button" class="ai-action-btn" data-ai-equip="${escapeHtml(a.id)}">${escapeHtml(a.label)}</button>`;
+              }
+              if (a.type === 'apply-build') {
+                const payload = escapeHtml(JSON.stringify(a.parts));
+                return `<button type="button" class="ai-action-btn" data-ai-build="${payload}" data-ai-build-label="${escapeHtml(a.buildName || 'AI Recommended Rig')}">${escapeHtml(a.label)}</button>`;
+              }
+              if (a.type === 'autofill') {
+                return `<button type="button" class="ai-action-btn" data-ai-autofill="1">${escapeHtml(a.label)}</button>`;
+              }
+              return '';
+            })
+            .join('')}</div>`
+        : '';
+
+    msgEl.innerHTML = `
+      <span class="ai-msg-meta">${role === 'user' ? 'YOU' : 'RIG ARCHITECT AI'}</span>
+      <div>${escapeHtml(text)}</div>
+      ${bulletsHtml}
+      ${actionsHtml}
+    `;
+
+    els.aiChatMessages.appendChild(msgEl);
+    els.aiChatMessages.scrollTop = els.aiChatMessages.scrollHeight;
+  };
+
+  const buildFixIssuesResponse = () => {
+    const evalData = evaluateBuild();
+    const { parts, estWatts, recommendedPsu } = evalData;
+    const bullets = [];
+    const actions = [];
+
+    if (parts.cpu && parts.motherboard && parts.cpu.specs.socket !== parts.motherboard.specs.socket) {
+      const compatMobos = findCompatiblePartForSlot('motherboard', { ...parts, motherboard: null }, true);
+      const bestMobo = compatMobos[0];
+      bullets.push(
+        `<strong>Socket Mismatch:</strong> ${escapeHtml(parts.cpu.name)} (${escapeHtml(parts.cpu.specs.socket)}) does not fit ${escapeHtml(parts.motherboard.name)} (${escapeHtml(parts.motherboard.specs.socket)}).`
+      );
+      if (bestMobo) {
+        actions.push({
+          type: 'equip',
+          id: bestMobo.id,
+          label: `Equip ${bestMobo.name} (${formatCurrency(bestMobo.price)})`
+        });
+      }
+    }
+
+    if (parts.ram && parts.motherboard && parts.ram.specs.speed > parts.motherboard.specs.maxRamSpeed) {
+      const compatRams = findCompatiblePartForSlot('ram', parts, true);
+      if (compatRams[0]) {
+        bullets.push(
+          `<strong>RAM Speed Over Spec:</strong> ${parts.ram.specs.speed} MT/s exceeds ${escapeHtml(parts.motherboard.name)}'s ${parts.motherboard.specs.maxRamSpeed} MT/s limit.`
+        );
+        actions.push({
+          type: 'equip',
+          id: compatRams[0].id,
+          label: `Swap to ${compatRams[0].name} (${formatCurrency(compatRams[0].price)})`
+        });
+      }
+    }
+
+    if (estWatts > 0 && (!parts.psu || parts.psu.specs.wattage < estWatts || evalData.psuStatus === 'warn')) {
+      const goodPsus = COMPONENTS.filter((c) => c.category === 'psu' && c.specs.wattage >= recommendedPsu).sort(
+        (a, b) => a.price - b.price
+      );
+      const pick = goodPsus[0] || COMPONENTS.filter((c) => c.category === 'psu').sort((a, b) => b.specs.wattage - a.specs.wattage)[0];
+      bullets.push(
+        `<strong>PSU Headroom:</strong> Estimated peak draw is ${estWatts}W (recommended ≥ ${recommendedPsu}W).`
+      );
+      if (pick) {
+        actions.push({
+          type: 'equip',
+          id: pick.id,
+          label: `Equip ${pick.name} (${pick.specs.wattage}W · ${formatCurrency(pick.price)})`
+        });
+      }
+    }
+
+    const emptySlots = BUILD_SLOT_ORDER.filter((s) => !parts[s]);
+    if (emptySlots.length > 0) {
+      bullets.push(
+        `<strong>Missing Slots (${emptySlots.length}):</strong> ${emptySlots.map((s) => escapeHtml(CATEGORIES[s].fullName)).join(', ')}.`
+      );
+      actions.push({ type: 'autofill', label: `Auto-Fill ${emptySlots.length} Missing Slot${emptySlots.length > 1 ? 's' : ''}` });
+    }
+
+    if (bullets.length === 0) {
+      return {
+        text: `Your current rig (${formatCurrency(evalData.totalPrice)}, Rig Score ${evalData.rigScore}/100) has zero compatibility errors and healthy ${evalData.estWatts}W / ${evalData.psuWatts}W power headroom.`,
+        bullets: [
+          `<strong>Gaming Telemetry:</strong> ${evalData.fps1080} (1080p) · ${evalData.fps1440} (1440p) · ${evalData.fps4k} (4K)`,
+          `<strong>Tip:</strong> Ask me to "Upgrade GPU" or "Best under $2000" if you want to optimize further.`
+        ],
+        actions: []
+      };
+    }
+
+    return {
+      text: 'Here are the compatibility & completion fixes I found for your current build:',
+      bullets,
+      actions
+    };
+  };
+
+  const buildRigAuditResponse = () => {
+    const evalData = evaluateBuild();
+    if (evalData.equippedCount === 0) {
+      const rec = findOptimalBuild({ budget: 2000, useCase: 'gaming' });
+      return {
+        text: 'Your PC Builder is currently empty. I can auto-fill a balanced rig or build one to your budget.',
+        bullets: rec.build
+          ? [
+              `<strong>Suggested Starter ($2,000 target):</strong> ${escapeHtml(rec.build.resolved.cpu.name)} + ${escapeHtml(rec.build.resolved.gpu.name)} (${formatCurrency(rec.build.totalPrice)})`
+            ]
+          : [],
+        actions: rec.build
+          ? [{ type: 'apply-build', parts: rec.build.parts, buildName: 'AI Balanced Gaming Rig', label: `Apply Build (${formatCurrency(rec.build.totalPrice)})` }]
+          : []
+      };
+    }
+
+    const fixCheck = buildFixIssuesResponse();
+    const equipped = BUILD_SLOT_ORDER.map((s) => evalData.parts[s]).filter(Boolean);
+    const weakest = [...equipped].sort((a, b) => a.scores.overall - b.scores.overall)[0];
+    const upgradeCandidates = weakest ? findCompatiblePartForSlot(weakest.category, evalData.parts, true) : [];
+    const betterOption = upgradeCandidates.find((c) => c.id !== weakest.id && c.scores.overall > weakest.scores.overall);
+
+    const bullets = [
+      `<strong>Build Summary:</strong> ${evalData.equippedCount}/6 slots · ${formatCurrency(evalData.totalPrice)} · Rig Score <strong>${evalData.rigScore}/100</strong>`,
+      `<strong>Power & Thermals:</strong> ${evalData.estWatts}W est. peak draw (Rec. PSU ≥ ${evalData.recommendedPsu}W)`,
+      ...fixCheck.bullets
+    ];
+
+    if (betterOption) {
+      bullets.push(
+        `<strong>Best Next Upgrade:</strong> ${escapeHtml(weakest.name)} (${weakest.scores.overall}/100) → <strong>${escapeHtml(betterOption.name)}</strong> (${betterOption.scores.overall}/100, ${formatCurrency(betterOption.price)})`
+      );
+    }
+
+    const actions = [...fixCheck.actions];
+    if (betterOption && !actions.some((a) => a.id === betterOption.id)) {
+      actions.push({
+        type: 'equip',
+        id: betterOption.id,
+        label: `Upgrade to ${betterOption.name} (${formatCurrency(betterOption.price)})`
+      });
+    }
+
+    return {
+      text: `Rig Audit complete for your ${formatCurrency(evalData.totalPrice)} configuration:`,
+      bullets,
+      actions
+    };
+  };
+
+  const buildUpgradeResponse = (slot) => {
+    const evalData = evaluateBuild();
+    const current = evalData.parts[slot];
+    const catLabel = CATEGORIES[slot].fullName;
+    const candidates = findCompatiblePartForSlot(slot, evalData.parts, true);
+
+    const picks = current
+      ? candidates.filter((c) => c.id !== current.id && c.scores.overall >= current.scores.overall).slice(0, 3)
+      : candidates.slice(0, 3);
+
+    if (picks.length === 0) {
+      return {
+        text: current
+          ? `You already have the top-scoring compatible ${catLabel} (${current.name}, ${current.scores.overall}/100) equipped!`
+          : `No compatible ${catLabel} found.`,
+        bullets: [],
+        actions: []
+      };
+    }
+
+    return {
+      text: current
+        ? `Top compatible ${catLabel} upgrades over your ${current.name} (${current.scores.overall}/100 · ${formatCurrency(current.price)}):`
+        : `Top compatible ${catLabel} picks for your current rig:`,
+      bullets: picks.map(
+        (p) =>
+          `<strong>${escapeHtml(p.brand)} ${escapeHtml(p.name)}</strong> — Score ${p.scores.overall}/100 · Perf ${p.scores.performance}/100 · <strong>${formatCurrency(p.price)}</strong>`
+      ),
+      actions: picks.map((p) => ({
+        type: 'equip',
+        id: p.id,
+        label: `Equip ${p.name} (${formatCurrency(p.price)})`
+      }))
+    };
+  };
+
+  const parseBudgetFromText = (text) => {
+    const kMatch = text.match(/\$?\s*(\d+(?:\.\d+)?)\s*k\b/i);
+    if (kMatch) return Math.round(parseFloat(kMatch[1]) * 1000);
+    const numMatch = text.match(/\$?\s*(\d{3,5})(?:,\d{3})*/);
+    if (numMatch) {
+      const cleaned = numMatch[0].replace(/[^0-9]/g, '');
+      const val = parseInt(cleaned, 10);
+      if (val >= 500 && val <= 25000) return val;
+    }
+    return null;
+  };
+
+  const handleAiQuery = (rawText) => {
+    const query = rawText.trim();
+    if (!query) return;
+
+    appendAiMessage({ role: 'user', text: query });
+    const q = query.toLowerCase();
+
+    if (/\b(fix|issue|error|problem|compatib|mismatch|missing|complete|fill)\b/.test(q)) {
+      const res = buildFixIssuesResponse();
+      appendAiMessage({ role: 'assistant', ...res });
+      return;
+    }
+
+    if (/\b(analyze|audit|check|review|rate|how is my|my rig|my build|bottleneck)\b/.test(q) && !/\b(best|recommend|under|budget)\b/.test(q)) {
+      const res = buildRigAuditResponse();
+      appendAiMessage({ role: 'assistant', ...res });
+      return;
+    }
+
+    const slotMap = [
+      { slot: 'gpu', re: /\b(gpu|graphics|video card|rtx|rx)\b/ },
+      { slot: 'cpu', re: /\b(cpu|processor|ryzen|core ultra)\b/ },
+      { slot: 'motherboard', re: /\b(motherboard|mobo|board|socket)\b/ },
+      { slot: 'ram', re: /\b(ram|memory|ddr5)\b/ },
+      { slot: 'storage', re: /\b(ssd|storage|nvme|drive)\b/ },
+      { slot: 'psu', re: /\b(psu|power supply|watt|wattage)\b/ }
+    ];
+    const isFullBuildAsk = /\b(build|rig|pc|setup|system|config)\b/.test(q) || parseBudgetFromText(q) !== null;
+    if (!isFullBuildAsk || /\b(upgrade|replace|swap|better|best cpu for|best gpu for)\b/.test(q)) {
+      const matchedSlot = slotMap.find((s) => s.re.test(q));
+      if (matchedSlot && /\b(upgrade|replace|swap|best|which|recommend|what)\b/.test(q)) {
+        const res = buildUpgradeResponse(matchedSlot.slot);
+        appendAiMessage({ role: 'assistant', ...res });
+        return;
+      }
+    }
+
+    const budget = parseBudgetFromText(q);
+    let useCase = 'balanced';
+    if (/\b(4k)\b/.test(q)) useCase = '4k';
+    else if (/\b(gaming|1440p|1080p|fps)\b/.test(q)) useCase = 'gaming';
+    else if (/\b(creator|edit|render|workstation|productivity)\b/.test(q)) useCase = 'creator';
+    else if (/\b(ai|ml|llm|compute)\b/.test(q)) useCase = 'ai';
+    else if (/\b(quiet|efficien|power|cool)\b/.test(q)) useCase = 'efficiency';
+    else if (/\b(cheap|budget|value)\b/.test(q)) useCase = 'budget';
+
+    let brandPref = null;
+    if (/\b(nvidia|geforce|rtx)\b/.test(q)) brandPref = 'nvidia';
+    else if (/\b(amd|radeon|ryzen)\b/.test(q)) brandPref = 'amd';
+    else if (/\b(intel|arc|core)\b/.test(q)) brandPref = 'intel';
+
+    const { build, withinBudget, minBudget } = findOptimalBuild({ budget, useCase, brandPref });
+    if (!build) {
+      appendAiMessage({
+        role: 'assistant',
+        text: 'I could not assemble a matching build from the catalog. Try a different budget or ask me to "Analyze my rig".'
+      });
+      return;
+    }
+
+    const r = build.resolved;
+    const intro = budget
+      ? withinBudget
+        ? `Here is the best compatible ${useCase} build within your ${formatCurrency(budget)} budget (${formatCurrency(build.totalPrice)} total):`
+        : `The lowest-cost compatible 6-part build in the catalog is ${formatCurrency(minBudget)} (above ${formatCurrency(budget)}). Here is the closest budget build:`
+      : `Here is my top recommended ${useCase.toUpperCase()} build (${formatCurrency(build.totalPrice)} total):`;
+
+    appendAiMessage({
+      role: 'assistant',
+      text: intro,
+      bullets: [
+        `<strong>CPU:</strong> ${escapeHtml(r.cpu.brand)} ${escapeHtml(r.cpu.name)} (${escapeHtml(r.cpu.specs.socket)}, ${formatCurrency(r.cpu.price)})`,
+        `<strong>GPU:</strong> ${escapeHtml(r.gpu.brand)} ${escapeHtml(r.gpu.name)} (${r.gpu.specs.vram}GB, ${formatCurrency(r.gpu.price)})`,
+        `<strong>Motherboard:</strong> ${escapeHtml(r.motherboard.brand)} ${escapeHtml(r.motherboard.name)} (${formatCurrency(r.motherboard.price)})`,
+        `<strong>RAM:</strong> ${escapeHtml(r.ram.brand)} ${escapeHtml(r.ram.name)} (${formatCurrency(r.ram.price)})`,
+        `<strong>Storage:</strong> ${escapeHtml(r.storage.brand)} ${escapeHtml(r.storage.name)} (${formatCurrency(r.storage.price)})`,
+        `<strong>PSU:</strong> ${escapeHtml(r.psu.brand)} ${escapeHtml(r.psu.name)} (${r.psu.specs.wattage}W for ${build.estWatts}W est. draw, ${formatCurrency(r.psu.price)})`
+      ],
+      actions: [
+        {
+          type: 'apply-build',
+          parts: build.parts,
+          buildName: budget ? `$${budget.toLocaleString('en-US')} ${useCase} Rig` : `AI ${useCase} Rig`,
+          label: `Apply This Build (${formatCurrency(build.totalPrice)})`
+        }
+      ]
+    });
+  };
+
+  const autoFillMissingSlots = () => {
+    const evalData = evaluateBuild();
+    const updated = { ...state.build };
+    const filledNames = [];
+    const workingParts = { ...evalData.parts };
+
+    const fillOrder = ['cpu', 'motherboard', 'ram', 'gpu', 'storage', 'psu'];
+    fillOrder.forEach((slot) => {
+      if (updated[slot]) return;
+      const picks = findCompatiblePartForSlot(slot, workingParts, true);
+      if (picks[0]) {
+        updated[slot] = picks[0].id;
+        workingParts[slot] = picks[0];
+        filledNames.push(picks[0].name);
+      }
+    });
+
+    if (filledNames.length === 0) {
+      showToast('All 6 slots are already filled.');
+      return;
+    }
+
+    applyFullBuild(updated, `Auto-filled ${filledNames.length} slot(s): ${filledNames.join(', ')}`);
+  };
+
+  const resetAiChat = () => {
+    if (!els.aiChatMessages) return;
+    els.aiChatMessages.innerHTML = '';
+    const evalData = evaluateBuild();
+    const statusLine =
+      evalData.equippedCount > 0
+        ? `I see ${evalData.equippedCount}/6 parts equipped (${formatCurrency(evalData.totalPrice)}, Rig Score ${evalData.rigScore}/100).`
+        : 'Your PC Builder is currently empty.';
+    appendAiMessage({
+      role: 'assistant',
+      text: `Ready to help you build! ${statusLine} Click a quick prompt above or type a budget, use case (4K gaming, AI, creator), or part question.`
+    });
+  };
+
   // Master Render
   const renderAll = () => {
     syncHash();
@@ -6408,6 +7177,61 @@ const BUILD_PRESETS = [
     els.btnCopyBuild.addEventListener('click', copyBuildReport);
     els.btnClearBuild.addEventListener('click', clearBuild);
 
+    // Rig Architect AI Assistant Events
+    if (els.btnFocusAi) {
+      els.btnFocusAi.addEventListener('click', () => {
+        els.builderAiPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => els.aiChatInput && els.aiChatInput.focus(), 250);
+      });
+    }
+
+    if (els.btnClearAiChat) {
+      els.btnClearAiChat.addEventListener('click', resetAiChat);
+    }
+
+    if (els.aiQuickPrompts) {
+      els.aiQuickPrompts.addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-ai-prompt]');
+        if (!chip) return;
+        handleAiQuery(chip.dataset.aiPrompt);
+      });
+    }
+
+    if (els.aiChatForm) {
+      els.aiChatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = els.aiChatInput.value;
+        if (!val.trim()) return;
+        els.aiChatInput.value = '';
+        handleAiQuery(val);
+      });
+    }
+
+    if (els.aiChatMessages) {
+      els.aiChatMessages.addEventListener('click', (e) => {
+        const equipBtn = e.target.closest('[data-ai-equip]');
+        if (equipBtn) {
+          const comp = getById(equipBtn.dataset.aiEquip);
+          if (comp) setBuildPart(comp.category, comp.id);
+          return;
+        }
+        const buildBtn = e.target.closest('[data-ai-build]');
+        if (buildBtn) {
+          try {
+            const parts = JSON.parse(buildBtn.dataset.aiBuild);
+            applyFullBuild(parts, `Applied ${buildBtn.dataset.aiBuildLabel || 'AI Recommended Rig'}`);
+          } catch {
+            showToast('Could not apply recommended build.', 'warn');
+          }
+          return;
+        }
+        const autoBtn = e.target.closest('[data-ai-autofill]');
+        if (autoBtn) {
+          autoFillMissingSlots();
+        }
+      });
+    }
+
     // Dock Remove Chips
     els.dockItems.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-remove-id]');
@@ -6522,6 +7346,7 @@ const BUILD_PRESETS = [
     renderBuildPresets();
     bindEvents();
     renderAll();
+    resetAiChat();
     initParticles();
   };
 
