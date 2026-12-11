@@ -6707,6 +6707,9 @@ const BUILD_PRESETS = [
               if (a.type === 'autofill') {
                 return `<button type="button" class="ai-action-btn" data-ai-autofill="1">${escapeHtml(a.label)}</button>`;
               }
+              if (a.type === 'compare') {
+                return `<button type="button" class="ai-action-btn" data-ai-compare="${escapeHtml(a.ids.join(','))}">${escapeHtml(a.label)}</button>`;
+              }
               return '';
             })
             .join('')}</div>`
@@ -6888,16 +6891,124 @@ const BUILD_PRESETS = [
     };
   };
 
+  const formatPartTitle = (comp) =>
+    comp.name.toLowerCase().startsWith(comp.brand.toLowerCase()) ? comp.name : `${comp.brand} ${comp.name}`;
+
   const parseBudgetFromText = (text) => {
-    const kMatch = text.match(/\$?\s*(\d+(?:\.\d+)?)\s*k\b/i);
-    if (kMatch) return Math.round(parseFloat(kMatch[1]) * 1000);
-    const numMatch = text.match(/\$?\s*(\d{3,5})(?:,\d{3})*/);
-    if (numMatch) {
-      const cleaned = numMatch[0].replace(/[^0-9]/g, '');
-      const val = parseInt(cleaned, 10);
+    const kMatch = text.match(/(?:\$|\b(?:under|budget|around|for|max|up to)\s+)\s*(\d+(?:\.\d+)?)\s*k\b|\b(\d+(?:\.\d+)?)\s*k\s*(?:budget|build|pc|rig|usd|dollars?)\b/i);
+    if (kMatch) {
+      const num = parseFloat(kMatch[1] || kMatch[2]);
+      if (!Number.isNaN(num) && num >= 0.5 && num <= 25) return Math.round(num * 1000);
+    }
+
+    const explicitMatch = text.match(
+      /(?:\$\s*(\d{3,5}(?:,\d{3})*)|\b(?:under|below|max|budget|around|about|for|at)\s+\$?\s*(\d{3,5}(?:,\d{3})*)\b|\b(\d{3,5}(?:,\d{3})*)\s*(?:usd|dollars?|bucks)\b)/i
+    );
+    if (explicitMatch) {
+      const raw = explicitMatch[1] || explicitMatch[2] || explicitMatch[3];
+      const val = parseInt(raw.replace(/,/g, ''), 10);
       if (val >= 500 && val <= 25000) return val;
     }
     return null;
+  };
+
+  const findMentionedComponents = (query) => {
+    const q = query.toLowerCase();
+    const matches = [];
+
+    for (const comp of COMPONENTS) {
+      const nameLower = comp.name.toLowerCase();
+      const fullLower = `${comp.brand} ${comp.name}`.toLowerCase();
+      const idTokens = comp.id.toLowerCase().replace(/-/g, ' ');
+
+      if (q.includes(nameLower) || q.includes(fullLower) || q.includes(idTokens)) {
+        matches.push({ comp, score: nameLower.length + 20 });
+        continue;
+      }
+
+      // Match distinctive model tokens (e.g., "5090", "9800x3d", "9070 xt", "285k", "990 pro", "t705")
+      const stripped = nameLower
+        .replace(/\b(geforce|radeon|ryzen|core|ultra|intel|amd|nvidia|samsung|crucial|corsair|kingston|g\.skill|asus|rog|msi|gigabyte|asrock|seasonic|wd|black|pro|series|ddr5|pcie|5\.0|4\.0|gen4|gen5)\b/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const tokens = stripped.split(' ').filter((t) => t.length >= 3 && /\d/.test(t));
+      if (tokens.length > 0 && tokens.every((t) => new RegExp(`\\b${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(q))) {
+        matches.push({ comp, score: stripped.length });
+      }
+    }
+
+    matches.sort((a, b) => b.score - a.score);
+    const unique = [];
+    const seen = new Set();
+    for (const m of matches) {
+      if (!seen.has(m.comp.id)) {
+        seen.add(m.comp.id);
+        unique.push(m.comp);
+      }
+    }
+    return unique;
+  };
+
+  const buildComparisonResponse = (matched, rawQuery) => {
+    if (matched.length === 1) {
+      const c = matched[0];
+      const peers = COMPONENTS.filter((p) => p.category === c.category && p.id !== c.id).sort(
+        (a, b) => b.scores.overall - a.scores.overall
+      );
+      const topPeer = peers[0];
+      return {
+        text: `I found ${formatPartTitle(c)} in the catalog (any other model mentioned isn't in the 60-part database). Here's how ${c.name} looks${topPeer ? ` vs ${topPeer.name}` : ''}:`,
+        bullets: [
+          `<strong>${escapeHtml(formatPartTitle(c))}:</strong> Overall ${c.scores.overall}/100 · Perf ${c.scores.performance}/100 · Efficiency ${c.scores.efficiency}/100 · Value ${c.scores.value}/100 · <strong>${formatCurrency(c.price)}</strong>`,
+          ...(topPeer
+            ? [
+                `<strong>Closest Catalog Peer (${escapeHtml(topPeer.name)}):</strong> Overall ${topPeer.scores.overall}/100 · Perf ${topPeer.scores.performance}/100 · <strong>${formatCurrency(topPeer.price)}</strong>`
+              ]
+            : [])
+        ],
+        actions: [
+          { type: 'equip', id: c.id, label: `Equip ${c.name} (${formatCurrency(c.price)})` },
+          ...(topPeer
+            ? [{ type: 'compare', ids: [c.id, topPeer.id], label: `Compare in Arena (${c.name} vs ${topPeer.name})` }]
+            : [])
+        ]
+      };
+    }
+
+    const firstCat = matched[0].category;
+    const sameClass = matched.filter((m) => m.category === firstCat).slice(0, MAX_COMPARE);
+    const sorted = [...sameClass].sort((a, b) => b.scores.overall - a.scores.overall);
+    const winner = sorted[0];
+
+    const bullets = sameClass.map(
+      (c) =>
+        `<strong>${escapeHtml(formatPartTitle(c))}:</strong> Overall <strong>${c.scores.overall}/100</strong> · Perf ${c.scores.performance}/100 · Eff ${c.scores.efficiency}/100 · Value ${c.scores.value}/100 · <strong>${formatCurrency(c.price)}</strong>`
+    );
+
+    if (sorted.length >= 2) {
+      const runnerUp = sorted[1];
+      const diff = winner.scores.overall - runnerUp.scores.overall;
+      bullets.push(
+        `<strong>Verdict:</strong> ${escapeHtml(winner.name)} leads overall${diff > 0 ? ` by +${diff} pts` : ' (tied)'} (${formatCurrency(winner.price)} vs ${formatCurrency(runnerUp.price)}).`
+      );
+    }
+
+    return {
+      text: `Head-to-head comparison (${sameClass.map((c) => c.name).join(' vs ')}):`,
+      bullets,
+      actions: [
+        {
+          type: 'compare',
+          ids: sameClass.map((c) => c.id),
+          label: 'Open in Comparison Arena'
+        },
+        {
+          type: 'equip',
+          id: winner.id,
+          label: `Equip Winner: ${winner.name} (${formatCurrency(winner.price)})`
+        }
+      ]
+    };
   };
 
   const handleAiQuery = (rawText) => {
@@ -6919,6 +7030,14 @@ const BUILD_PRESETS = [
       return;
     }
 
+    const mentioned = findMentionedComponents(query);
+    const isCompareAsk = /\b(compare|vs|versus|difference|better than)\b/.test(q) || mentioned.length >= 2;
+    if (isCompareAsk && mentioned.length >= 1) {
+      const res = buildComparisonResponse(mentioned, query);
+      appendAiMessage({ role: 'assistant', ...res });
+      return;
+    }
+
     const slotMap = [
       { slot: 'gpu', re: /\b(gpu|graphics|video card|rtx|rx)\b/ },
       { slot: 'cpu', re: /\b(cpu|processor|ryzen|core ultra)\b/ },
@@ -6928,7 +7047,7 @@ const BUILD_PRESETS = [
       { slot: 'psu', re: /\b(psu|power supply|watt|wattage)\b/ }
     ];
     const isFullBuildAsk = /\b(build|rig|pc|setup|system|config)\b/.test(q) || parseBudgetFromText(q) !== null;
-    if (!isFullBuildAsk || /\b(upgrade|replace|swap|better|best cpu for|best gpu for)\b/.test(q)) {
+    if (!isFullBuildAsk || /\b(upgrade|replace|swap|better|best cpu for|best gpu for|best motherboard for|best ram for|best psu for)\b/.test(q)) {
       const matchedSlot = slotMap.find((s) => s.re.test(q));
       if (matchedSlot && /\b(upgrade|replace|swap|best|which|recommend|what)\b/.test(q)) {
         const res = buildUpgradeResponse(matchedSlot.slot);
@@ -6971,12 +7090,12 @@ const BUILD_PRESETS = [
       role: 'assistant',
       text: intro,
       bullets: [
-        `<strong>CPU:</strong> ${escapeHtml(r.cpu.brand)} ${escapeHtml(r.cpu.name)} (${escapeHtml(r.cpu.specs.socket)}, ${formatCurrency(r.cpu.price)})`,
-        `<strong>GPU:</strong> ${escapeHtml(r.gpu.brand)} ${escapeHtml(r.gpu.name)} (${r.gpu.specs.vram}GB, ${formatCurrency(r.gpu.price)})`,
-        `<strong>Motherboard:</strong> ${escapeHtml(r.motherboard.brand)} ${escapeHtml(r.motherboard.name)} (${formatCurrency(r.motherboard.price)})`,
-        `<strong>RAM:</strong> ${escapeHtml(r.ram.brand)} ${escapeHtml(r.ram.name)} (${formatCurrency(r.ram.price)})`,
-        `<strong>Storage:</strong> ${escapeHtml(r.storage.brand)} ${escapeHtml(r.storage.name)} (${formatCurrency(r.storage.price)})`,
-        `<strong>PSU:</strong> ${escapeHtml(r.psu.brand)} ${escapeHtml(r.psu.name)} (${r.psu.specs.wattage}W for ${build.estWatts}W est. draw, ${formatCurrency(r.psu.price)})`
+        `<strong>CPU:</strong> ${escapeHtml(formatPartTitle(r.cpu))} (${escapeHtml(r.cpu.specs.socket)}, ${formatCurrency(r.cpu.price)})`,
+        `<strong>GPU:</strong> ${escapeHtml(formatPartTitle(r.gpu))} (${r.gpu.specs.vram}GB, ${formatCurrency(r.gpu.price)})`,
+        `<strong>Motherboard:</strong> ${escapeHtml(formatPartTitle(r.motherboard))} (${formatCurrency(r.motherboard.price)})`,
+        `<strong>RAM:</strong> ${escapeHtml(formatPartTitle(r.ram))} (${formatCurrency(r.ram.price)})`,
+        `<strong>Storage:</strong> ${escapeHtml(formatPartTitle(r.storage))} (${formatCurrency(r.storage.price)})`,
+        `<strong>PSU:</strong> ${escapeHtml(formatPartTitle(r.psu))} (${r.psu.specs.wattage}W for ${build.estWatts}W est. draw, ${formatCurrency(r.psu.price)})`
       ],
       actions: [
         {
@@ -7228,6 +7347,18 @@ const BUILD_PRESETS = [
         const autoBtn = e.target.closest('[data-ai-autofill]');
         if (autoBtn) {
           autoFillMissingSlots();
+          return;
+        }
+        const cmpBtn = e.target.closest('[data-ai-compare]');
+        if (cmpBtn) {
+          const ids = cmpBtn.dataset.aiCompare.split(',').filter((id) => Boolean(getById(id))).slice(0, MAX_COMPARE);
+          if (ids.length > 0) {
+            state.compareIds = ids;
+            state.baselineId = ids[0];
+            renderAll();
+            showToast(`Loaded ${ids.length} component(s) into Comparison Arena.`);
+            document.getElementById('arena').scrollIntoView({ behavior: 'smooth' });
+          }
         }
       });
     }
